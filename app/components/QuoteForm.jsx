@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xzdznrnv";
+const INQUIRY_ENDPOINT = "/api/inquiry";
 
-// A plain POST form to Formspree (works without JavaScript), progressively
-// enhanced to submit in place and confirm without leaving the page.
+// Submits the form fields as JSON to our own route, which forwards them to the
+// lead webhook, and confirms in place without leaving the page.
 export default function QuoteForm({ children, note }) {
   const [status, setStatus] = useState("idle");
 
@@ -14,10 +14,10 @@ export default function QuoteForm({ children, note }) {
     const form = e.currentTarget;
     setStatus("sending");
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch(INQUIRY_ENDPOINT, {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
@@ -28,10 +28,9 @@ export default function QuoteForm({ children, note }) {
   };
 
   return (
-    <form action={FORMSPREE_ENDPOINT} method="POST" onSubmit={onSubmit} style={{ display: "grid", gap: 16, position: "relative" }}>
-      <input type="hidden" name="_subject" value="ALFA Quote: new inquiry" />
+    <form method="POST" onSubmit={onSubmit} style={{ display: "grid", gap: 16, position: "relative" }}>
       <div style={{ position: "absolute", left: -5000 }} aria-hidden="true">
-        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {children}
       <button
@@ -45,7 +44,7 @@ export default function QuoteForm({ children, note }) {
       </button>
       <span className="form-note" role="status">
         {status === "sent"
-          ? "Thanks — your inquiry is in. Expect a reply the same day."
+          ? "Thanks, your inquiry is in. Expect a reply the same day."
           : status === "error"
             ? "Something went wrong. Email hello@alookfromabove.co instead."
             : note}

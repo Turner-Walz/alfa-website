@@ -60,7 +60,7 @@ export function ServiceSelect({ options }) {
   );
 }
 
-// Dark "● QUOTE LINE ●" band plus the copy column and the Formspree form.
+// Dark "● QUOTE LINE ●" band plus the copy column and the quote form.
 export function ContactSection({ quoteline, label, heading, body, note, children }) {
   return (
     <section id="contact" className="dark" style={{ padding: "0 0 90px" }}>
