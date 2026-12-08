@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/", label: "[01] home" },
   { href: "/media", label: "[02] media" },
   { href: "/construction", label: "[03] documentation" },
+  { href: "/stock", label: "[04] stock" },
 ];
 const PAGES = new Set(LINKS.map((l) => l.href));
 
