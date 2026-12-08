@@ -28,10 +28,16 @@ async function getSession(id) {
   }
 }
 
+// The order page (linked from the buyer's email) hands out downloads for 30 days.
+const ORDER_PAGE_DAYS = 30;
+const isExpired = (created) => Date.now() / 1000 - created > ORDER_PAGE_DAYS * 86400;
+
 export default async function StockSuccess({ searchParams }) {
   const { session_id } = await searchParams;
   const session = await getSession(session_id);
-  const paid = session?.payment_status === "paid";
+  const isPaid = session?.payment_status === "paid";
+  const expired = isPaid && isExpired(session.created);
+  const paid = isPaid && !expired;
   const email = session?.customer_details?.email;
 
   const files = paid
@@ -49,14 +55,16 @@ export default async function StockSuccess({ searchParams }) {
     <>
       <main id="main" className="dark px" style={{ minHeight: "80svh", paddingTop: 170, paddingBottom: 110 }}>
         <div className="wrap grid" style={{ gap: 28, maxWidth: 860 }}>
-          <span className="label c-orange">{paid ? "● order confirmed" : "● order status"}</span>
+          <span className="label c-orange">{paid ? "● order confirmed" : expired ? "● order expired" : "● order status"}</span>
           <h1 className="display" style={{ fontSize: "clamp(40px,6vw,86px)", lineHeight: 0.92, letterSpacing: "-0.04em" }}>
-            {paid ? "Thanks, your files are ready" : "We couldn't confirm this order"}
+            {paid ? "Thanks, your files are ready" : expired ? "This order page has expired" : "We couldn't confirm this order"}
           </h1>
           <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "var(--muted-d1)", maxWidth: "54ch" }}>
             {paid
-              ? `Download each file below. The links work for 7 days${email ? `, and a receipt goes to ${email}` : ""}.`
-              : `If you were charged, email ${EMAIL} with your receipt and you'll get your files the same day.`}
+              ? `Download each file below. This page works for ${ORDER_PAGE_DAYS} days after purchase${email ? `, and a link to it is on its way to ${email}` : ""}.`
+              : expired
+                ? `Downloads stay open for ${ORDER_PAGE_DAYS} days after purchase. Email ${EMAIL} with your order and you'll get fresh links the same day.`
+                : `If you were charged, email ${EMAIL} with your receipt and you'll get your files the same day.`}
           </p>
 
           {paid && (
