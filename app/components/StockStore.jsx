@@ -8,6 +8,7 @@ import {
   ASSETS,
   ASSET_BY_ID,
   CITIES,
+  COLLECTIONS_ENABLED,
   LICENSES,
   PRICES,
   cartTotal,
@@ -110,6 +111,7 @@ export default function StockStore() {
 
   return (
     <>
+      {COLLECTIONS_ENABLED && (
       <section id="collections" className="paper px" style={{ paddingTop: 100, paddingBottom: 30 }}>
         <div className="wrap grid" style={{ gap: 34 }}>
           <SecHead label="01 / city collections">
@@ -144,10 +146,11 @@ export default function StockStore() {
           </div>
         </div>
       </section>
+      )}
 
-      <section id="catalog" className="paper px" style={{ paddingTop: 70, paddingBottom: 120 }}>
+      <section id="catalog" className="paper px" style={{ paddingTop: COLLECTIONS_ENABLED ? 70 : 100, paddingBottom: 120 }}>
         <div className="wrap">
-          <SecHead label="02 / catalog" style={{ marginBottom: 34 }}>
+          <SecHead label={`${COLLECTIONS_ENABLED ? "02" : "01"} / catalog`} style={{ marginBottom: 34 }}>
             <span className="aside" style={{ color: "var(--muted-l1)" }}>click any clip to preview it</span>
           </SecHead>
           <div className="stock-filters">
@@ -289,7 +292,7 @@ function Preview({ asset, line, bundled, onClose, onAdd, onBundle }) {
             <button type="button" className="pill pill-solid stock-btn" onClick={() => onAdd(license)}>
               {line ? "update cart ●" : "add to cart ●"}
             </button>
-            {bundled ? (
+            {!COLLECTIONS_ENABLED ? null : bundled ? (
               <span className="micro" style={{ color: "var(--muted-d2)" }}>Included in your {CITIES[asset.city].name} Collection with a Standard license.</span>
             ) : (
               <p style={{ margin: 0, fontSize: 14, color: "var(--muted-d1)" }}>
@@ -322,7 +325,7 @@ function Cart({ open, cart, onClose, onRemove, onLicense, onSwap }) {
   const total = cartTotal(cart);
 
   // Offer a city collection once the single items from that city add up to half its price.
-  const suggestions = Object.entries(CITIES)
+  const suggestions = !COLLECTIONS_ENABLED ? [] : Object.entries(CITIES)
     .filter(([c]) => !cart.some((l) => l.bundle === c))
     .map(([c, info]) => {
       const lines = cart.filter((l) => l.id && ASSET_BY_ID[l.id].city === c && l.license === "standard");

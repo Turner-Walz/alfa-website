@@ -7,6 +7,11 @@
 //   preview: "/stock/previews/<id>.mp4"   watermarked 720p clip (public, video only)
 // Full-resolution originals never go in /public: they live in private storage.
 
+// City collections (one price for every asset in a city) are built but switched
+// off until there's a set worth selling as a group. Flip to true to bring back the
+// collections section, the cart's "switch to the collection" offer and checkout support.
+export const COLLECTIONS_ENABLED = false;
+
 export const PRICES = {
   video: { standard: 79, extended: 249 },
   photo: { standard: 39, extended: 119 },
@@ -19,7 +24,7 @@ export const LICENSES = {
     points: [
       "Your own website, social media, listings, presentations and video projects",
       "One business or organization, unlimited projects",
-      "Included with every city collection",
+      ...(COLLECTIONS_ENABLED ? ["Included with every city collection"] : []),
     ],
   },
   extended: {
@@ -80,7 +85,8 @@ export function linePrice(line) {
 export function normalizeCart(lines) {
   if (!Array.isArray(lines)) return [];
   const bundles = new Set();
-  for (const l of lines) if (l && typeof l.bundle === "string" && CITIES[l.bundle]) bundles.add(l.bundle);
+  if (COLLECTIONS_ENABLED)
+    for (const l of lines) if (l && typeof l.bundle === "string" && CITIES[l.bundle]) bundles.add(l.bundle);
   const seen = new Set();
   const out = [...bundles].map((b) => ({ bundle: b }));
   for (const l of lines) {

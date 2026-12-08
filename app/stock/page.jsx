@@ -3,7 +3,7 @@ import PageMotion from "../components/PageMotion";
 import StockStore from "../components/StockStore";
 import { ContactSection, Faq, Field, FieldRow, Footer, ServiceSelect } from "../components/sections";
 import { Eyebrow, SecHead, Split } from "../components/ui";
-import { LICENSES, LICENSE_LIMITS, PRICES, money } from "../lib/stock";
+import { COLLECTIONS_ENABLED, LICENSES, LICENSE_LIMITS, PRICES, money } from "../lib/stock";
 import { OPEN_GRAPH } from "../lib/site";
 
 const TITLE = "Sedona & Verde Valley Drone Stock Footage and Photos";
@@ -19,7 +19,7 @@ export const metadata = {
 
 const SECTIONS = [
   { id: "top", label: "intro" },
-  { id: "collections", label: "collections" },
+  ...(COLLECTIONS_ENABLED ? [{ id: "collections", label: "collections" }] : []),
   { id: "catalog", label: "catalog" },
   { id: "licensing", label: "licensing" },
   { id: "faq", label: "faq" },
@@ -55,7 +55,7 @@ export default function StockPage() {
             </h1>
             <div className="auto-grid" style={{ "--min": "290px", gap: 34, alignItems: "end", maxWidth: 1040 }}>
               <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "var(--muted-d1)", maxWidth: "48ch", textWrap: "pretty" }}>
-                Preview every clip, pick a license, and download the full-resolution files right after checkout. Buy one shot or a whole city.
+                Preview every clip, pick a license, and download the full-resolution files right after checkout. Buy only the shots you need.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <a data-magnet href="#catalog" className="pill pill-solid">browse the catalog ●</a>
@@ -70,7 +70,7 @@ export default function StockPage() {
         <section id="licensing" className="dark px" style={{ paddingTop: 110, paddingBottom: 120 }}>
           <div className="wrap auto-grid" style={{ "--min": "300px", gap: 56, alignItems: "start" }}>
             <div className="sticky-col grid" style={{ top: 120, gap: 22 }}>
-              <span className="label c-orange">03 / licensing</span>
+              <span className="label c-orange">{COLLECTIONS_ENABLED ? "03" : "02"} / licensing</span>
               <Split style={{ fontSize: "clamp(32px,4.2vw,62px)", lineHeight: 0.96, letterSpacing: "-0.035em", maxWidth: "12ch" }}>
                 Two licenses, plain terms
               </Split>
@@ -95,7 +95,7 @@ export default function StockPage() {
 
         <section className="paper px" style={{ paddingTop: 100, paddingBottom: 90 }}>
           <div className="wrap grid" style={{ gap: 34 }}>
-            <SecHead label="04 / how buying works" />
+            <SecHead label={`${COLLECTIONS_ENABLED ? "04" : "03"} / how buying works`} />
             <div className="grid hairline-grid auto-grid" style={{ "--min": "240px" }}>
               {[
                 ["Preview", "Watch any clip or view any photo, watermarked, before you spend anything."],
