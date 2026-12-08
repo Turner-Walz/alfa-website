@@ -3,9 +3,11 @@
 //
 // SAMPLE DATA: titles, prices and placeholder scenes are stand-ins until real
 // clips are uploaded. When an asset gets real files, add:
-//   thumb:   "/stock/previews/<id>.jpg"   watermarked still (public)
-//   preview: "/stock/previews/<id>.mp4"   watermarked 720p clip (public, video only)
-// Full-resolution originals never go in /public: they live in private storage.
+//   thumb:    "<STOCK_PREVIEW_URL>/<id>.jpg"   watermarked still (public bucket)
+//   preview:  "<STOCK_PREVIEW_URL>/<id>.mp4"   watermarked 720p clip (public bucket, video only)
+//   original: "<city>/<file name>"            key in the PRIVATE originals bucket
+//   file:     "<download file name>"          what the buyer's download is called
+// Full-resolution originals never go in /public or the previews bucket.
 
 // City collections (one price for every asset in a city) are built but switched
 // off until there's a set worth selling as a group. Flip to true to bring back the
@@ -48,7 +50,8 @@ export const CITIES = {
 };
 
 export const ASSETS = [
-  { id: "sd1", title: "Red Rock Sunrise Reveal", city: "sedona", kind: "video", duration: "0:20", mood: "sunrise", terrain: "mesa", desc: "Slow rise over the treeline to reveal sunlit red rock formations at first light." },
+  // TEST ONLY: sd1 points at a small text file in the originals bucket so a test order can prove downloads work.
+  { id: "sd1", title: "Red Rock Sunrise Reveal", city: "sedona", kind: "video", duration: "0:20", mood: "sunrise", terrain: "mesa", desc: "Slow rise over the treeline to reveal sunlit red rock formations at first light.", original: "test/ALFA-test-download.txt", file: "ALFA-test-download.txt" },
   { id: "sd2", title: "Golden Hour Orbit", city: "sedona", kind: "video", duration: "0:25", mood: "golden", terrain: "mesa", desc: "Slow orbit around a red rock formation in warm evening light." },
   { id: "sd3", title: "Uptown Sedona Wide Aerial", city: "sedona", kind: "video", duration: "0:20", mood: "midday", terrain: "mesatown", desc: "High, wide pass over town with the red rocks behind. No single business leads the frame." },
   { id: "sd4", title: "Oak Creek Canyon Corridor", city: "sedona", kind: "video", duration: "0:30", mood: "golden", terrain: "canyon", desc: "Forward flight following the creek through fall color between canyon walls." },
@@ -104,3 +107,24 @@ export function normalizeCart(lines) {
 export const cartTotal = (lines) => lines.reduce((n, l) => n + linePrice(l), 0);
 
 export const money = (n) => "$" + n.toLocaleString("en-US");
+
+// Compact cart for Stripe session metadata, read back after payment: "sd2:e,cw3:s,B:sedona".
+export const encodeCart = (lines) =>
+  lines.map((l) => (l.bundle ? `B:${l.bundle}` : `${l.id}:${l.license === "extended" ? "e" : "s"}`)).join(",");
+
+export const decodeCart = (str) =>
+  normalizeCart(
+    String(str || "")
+      .split(",")
+      .filter(Boolean)
+      .map((part) => {
+        const [a, b] = part.split(":");
+        return a === "B" ? { bundle: b } : { id: a, license: b === "e" ? "extended" : "standard" };
+      })
+  );
+
+// Every file an order entitles the buyer to, with collections expanded.
+export const orderFiles = (lines) =>
+  lines.flatMap((l) =>
+    l.bundle ? cityAssets(l.bundle).map((a) => ({ asset: a, license: "standard" })) : [{ asset: ASSET_BY_ID[l.id], license: l.license }]
+  );

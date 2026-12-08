@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ASSET_BY_ID, CITIES, LICENSES, cityAssets, linePrice, normalizeCart } from "../../lib/stock";
+import { ASSET_BY_ID, CITIES, LICENSES, cityAssets, encodeCart, linePrice, normalizeCart } from "../../lib/stock";
 
 // Starts a Stripe Checkout session for the cart. Prices come from app/lib/stock.js,
 // never from the browser, so a tampered cart can't change what anyone pays.
@@ -17,10 +17,6 @@ const lineDescription = (l) =>
     : ASSET_BY_ID[l.id].kind === "video"
       ? "4K aerial video, no watermark"
       : "Full-resolution aerial photo, no watermark";
-
-// Compact cart for the session metadata, read back by delivery: "B:sedona,sd2:e,cw3:s".
-const encodeCart = (lines) =>
-  lines.map((l) => (l.bundle ? `B:${l.bundle}` : `${l.id}:${l.license === "extended" ? "e" : "s"}`)).join(",");
 
 export async function POST(request) {
   let body;
