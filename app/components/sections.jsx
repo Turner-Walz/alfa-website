@@ -49,7 +49,7 @@ export function ContactSection({ quoteline, label, heading, body }) {
         </div>
       </div>
       <div className="wrap px auto-grid" style={{ "--min": "320px", paddingTop: 80, gap: 60, alignItems: "start" }}>
-        <div className="grid" style={{ gap: 26 }}>
+        <div className="grid contact-copy" style={{ gap: 26 }}>
           <span className="label c-orange">{label}</span>
           <Split style={{ fontSize: "clamp(36px,5vw,80px)", lineHeight: 0.93, letterSpacing: "-0.035em", maxWidth: "15ch" }}>
             {heading}

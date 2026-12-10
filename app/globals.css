@@ -401,3 +401,11 @@ textarea.field { resize: vertical; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .nav.is-hidden { transform: none; }
 }
+
+/* ---------- contact: HoneyBook form ---------- */
+/* Let the embedded form fill its column instead of its default narrow width. */
+.hb-embed iframe { width: 100% !important; max-width: 100% !important; }
+/* Two-column layout only: keep the copy in view while the taller form scrolls past. */
+@media (min-width: 900px) {
+  .contact-copy { position: sticky; top: 120px; align-self: start; }
+}

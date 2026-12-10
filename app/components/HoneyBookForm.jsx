@@ -26,7 +26,7 @@ export default function HoneyBookForm() {
   }, []);
 
   return (
-    <div style={{ width: "100%", minHeight: 480 }}>
+    <div className="hb-embed" style={{ width: "100%", minHeight: 480 }}>
       <div className={PLACEMENT} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img height="1" width="1" alt="" style={{ display: "none" }} src={`https://www.honeybook.com/p.png?pid=${PID}`} />
