@@ -346,16 +346,6 @@ button:hover > .frame .play, button:hover > .play { background: var(--orange); b
   max-width: 1300px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center;
   text-align: center; font-size: clamp(26px, 3.6vw, 54px); font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase;
 }
-.field {
-  width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--ink-rule);
-  color: var(--text-light); padding: 16px 2px; font-size: 16px; border-radius: 0;
-  transition: border-color 0.2s;
-}
-.field::placeholder { color: var(--muted-d2); }
-.field:focus { border-color: var(--orange); outline: none; }
-.field option { color: var(--text-dark); }
-textarea.field { resize: vertical; }
-.form-note { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--muted-d3); text-align: center; justify-self: center; }
 
 /* Video modal */
 .yt-modal {
