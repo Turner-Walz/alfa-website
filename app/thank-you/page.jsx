@@ -23,7 +23,7 @@ export default function ThankYou() {
           <span className="label c-orange">● inquiry received</span>
 
           <h1 style={{ margin: 0, fontSize: "clamp(34px,4.6vw,60px)", lineHeight: 1.05, letterSpacing: "-0.02em", fontWeight: 500, textWrap: "balance" }}>
-            Thanks, I&apos;ve got your project details.
+            Thanks, I&apos;ve got the details.
           </h1>
 
           <p style={{ margin: 0, paddingLeft: 20, borderLeft: "2px solid var(--orange)", fontSize: "clamp(17px,1.5vw,20px)", lineHeight: 1.5, color: "var(--muted-d1)", maxWidth: "46ch" }}>
