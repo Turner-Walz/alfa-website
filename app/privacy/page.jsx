@@ -1,7 +1,7 @@
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, OPEN_GRAPH } from "../lib/site";
 import { Footer } from "../components/sections";
 
-const UPDATED = "October 21, 2026";
+const UPDATED = "December 10, 2026";
 
 export const metadata = {
   title: "Privacy Policy",
@@ -35,9 +35,14 @@ export default function PrivacyPage() {
       <h2 style={h2}>Information you send us</h2>
       <p style={p}>
         When you submit the quote form, we receive the details you enter, such as your name, email,
-        phone number, and project information. Your submission is sent through our own server to an
-        automation service (n8n) that delivers it to us. We use it only to respond to your inquiry,
-        quote your project, and follow up about that work.
+        phone number, and project information. The form is provided by HoneyBook, the client
+        management service we use, which stores your submission and sends us a copy. HoneyBook may
+        also collect basic usage information when the form loads, as described in{" "}
+        <a href="https://www.honeybook.com/privacy" target="_blank" rel="noopener noreferrer">
+          HoneyBook’s Privacy Policy
+        </a>
+        . We use your information only to respond to your inquiry, quote your project, and follow up
+        about that work.
       </p>
 
       <h2 style={h2}>Information collected automatically</h2>

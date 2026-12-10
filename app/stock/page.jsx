@@ -1,7 +1,7 @@
 import Hud from "../components/Hud";
 import PageMotion from "../components/PageMotion";
 import StockStore from "../components/StockStore";
-import { ContactSection, Faq, Field, FieldRow, Footer, ServiceSelect } from "../components/sections";
+import { ContactSection, Faq, Footer } from "../components/sections";
 import { Eyebrow, SecHead, Split } from "../components/ui";
 import { COLLECTIONS_ENABLED, LICENSES, LICENSE_LIMITS, PRICES, money } from "../lib/stock";
 import { OPEN_GRAPH } from "../lib/site";
@@ -34,7 +34,6 @@ const FAQ = [
   { q: "Is the footage legally flown?", a: "Every clip is flown by an FAA Part 107 certified, insured commercial pilot, within airspace and land-use rules for the location." },
 ];
 
-const CUSTOM = ["Exclusive license", "Custom shoot", "Bulk or team license", "Something else"];
 
 export default function StockPage() {
   return (
@@ -118,17 +117,7 @@ export default function StockPage() {
           label="06 / custom licensing"
           heading="License something custom"
           body="Exclusive rights, a location that isn't in the catalog, or footage for a whole team. Tell me what you need and you'll have a quote the same day."
-        >
-          <FieldRow>
-            <Field type="text" name="name" required placeholder="Name" autoComplete="name" />
-            <Field type="email" name="email" required placeholder="Email" autoComplete="email" />
-          </FieldRow>
-          <FieldRow>
-            <Field type="text" name="company" placeholder="Business (optional)" autoComplete="organization" />
-            <ServiceSelect options={CUSTOM} />
-          </FieldRow>
-          <Field as="textarea" name="message" required rows={3} placeholder="Location, the shot you need, and where it will be used" />
-        </ContactSection>
+        />
       </main>
       <Footer current="stock" />
       <PageMotion />

@@ -4,7 +4,7 @@ import Hud from "./components/Hud";
 import LazyVideo from "./components/LazyVideo";
 import PageMotion from "./components/PageMotion";
 import VideoModal from "./components/VideoModal";
-import { ContactSection, Field, FieldRow, Footer, Hero, ServiceSelect, VideoBackdrop, posterSrc } from "./components/sections";
+import { ContactSection, Footer, Hero, VideoBackdrop, posterSrc } from "./components/sections";
 import { Eyebrow, JsonLd, Marquee, ParallaxImage, SecHead, Split } from "./components/ui";
 import { EMAIL, INSTAGRAM, SITE_URL } from "./lib/site";
 
@@ -137,17 +137,6 @@ const STEPS = [
   { n: "03", title: "Final delivery", body: "Edited files delivered to one shared gallery, organized and ready to use. Post it, forward it, or drop it into a report." },
 ];
 
-const SERVICES = [
-  "Media — FPV fly-through",
-  "Media — real estate",
-  "Media — event coverage",
-  "Media — business / brand",
-  "Media — second pilot on set",
-  "Documentation — construction updates",
-  "Documentation — land / future planning",
-  "Documentation — mapping over time",
-  "Something else entirely",
-];
 
 const workTitle = { margin: 0, fontSize: "clamp(25px,2.8vw,38px)", lineHeight: 1.03, letterSpacing: "-0.03em" };
 const workMeta = { fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase" };
@@ -380,18 +369,7 @@ export default function HomePage() {
           label="07 / request a quote"
           heading="Tell me what you're picturing"
           body="Media, documentation, or something that doesn't fit either — pricing depends on scope, location and deliverables, and you'll have it in writing before anything is booked."
-          note="no spam — your details are only used to answer your inquiry."
-        >
-          <FieldRow>
-            <Field type="text" name="name" required placeholder="Name" autoComplete="name" />
-            <Field type="email" name="email" required placeholder="Email" autoComplete="email" />
-          </FieldRow>
-          <FieldRow>
-            <Field type="tel" name="phone" placeholder="Phone (optional)" autoComplete="tel" />
-            <ServiceSelect options={SERVICES} />
-          </FieldRow>
-          <Field as="textarea" name="message" required rows={3} placeholder="Location, what you're picturing, and when" />
-        </ContactSection>
+        />
       </main>
       <Footer current="home" />
       <VideoModal />

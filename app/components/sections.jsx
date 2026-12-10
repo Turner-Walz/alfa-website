@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeroVideo from "./HeroVideo";
-import QuoteForm from "./QuoteForm";
+import HoneyBookForm from "./HoneyBookForm";
 import { JsonLd, Split, SecHead } from "./ui";
 import { EMAIL, INSTAGRAM, PHONE_DISPLAY, PHONE_TEL } from "../lib/site";
 
@@ -37,31 +37,8 @@ export function posterSrc(src, width = 1080) {
   return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
 }
 
-export function Field({ as = "input", ...props }) {
-  const Tag = as;
-  return <Tag className="field" aria-label={props.placeholder || props["aria-label"]} {...props} />;
-}
-
-export function FieldRow({ children }) {
-  return (
-    <div className="auto-grid" style={{ "--min": "180px", gap: 16 }}>
-      {children}
-    </div>
-  );
-}
-
-export function ServiceSelect({ options }) {
-  return (
-    <select name="service" className="field" aria-label="Service" defaultValue={options[0]}>
-      {options.map((o) => (
-        <option key={o}>{o}</option>
-      ))}
-    </select>
-  );
-}
-
 // Dark "● QUOTE LINE ●" band plus the copy column and the quote form.
-export function ContactSection({ quoteline, label, heading, body, note, children }) {
+export function ContactSection({ quoteline, label, heading, body }) {
   return (
     <section id="contact" className="dark" style={{ padding: "0 0 90px" }}>
       <div className="quoteline">
@@ -72,7 +49,7 @@ export function ContactSection({ quoteline, label, heading, body, note, children
         </div>
       </div>
       <div className="wrap px auto-grid" style={{ "--min": "320px", paddingTop: 80, gap: 60, alignItems: "start" }}>
-        <div className="grid" style={{ gap: 26 }}>
+        <div className="grid contact-copy" style={{ gap: 26 }}>
           <span className="label c-orange">{label}</span>
           <Split style={{ fontSize: "clamp(36px,5vw,80px)", lineHeight: 0.93, letterSpacing: "-0.035em", maxWidth: "15ch" }}>
             {heading}
@@ -84,7 +61,7 @@ export function ContactSection({ quoteline, label, heading, body, note, children
             <span>cornville, az · northern arizona</span>
           </div>
         </div>
-        <QuoteForm note={note}>{children}</QuoteForm>
+        <HoneyBookForm />
       </div>
     </section>
   );

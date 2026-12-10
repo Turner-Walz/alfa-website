@@ -5,7 +5,7 @@ import ListingSlideshow from "../components/ListingSlideshow";
 import PageMotion from "../components/PageMotion";
 import PortfolioFilters from "../components/PortfolioFilters";
 import VideoModal from "../components/VideoModal";
-import { ContactSection, Faq, Field, FieldRow, Footer, Hero, ServiceSelect, VideoBackdrop, posterSrc } from "../components/sections";
+import { ContactSection, Faq, Footer, Hero, VideoBackdrop, posterSrc } from "../components/sections";
 import { Chips, Eyebrow, JsonLd, ParallaxImage, SecHead, Split } from "../components/ui";
 import { INSTAGRAM, OPEN_GRAPH } from "../lib/site";
 
@@ -85,14 +85,6 @@ const FAQ = [
   { q: "How do I get my files?", a: "Edited, color-graded photos and video are delivered through one shared online gallery, ready to post, share, or download." },
 ];
 
-const SERVICES = [
-  "FPV fly-through",
-  "Real estate listing",
-  "Event coverage",
-  "Business / brand content",
-  "Second pilot on set",
-  "Something else",
-];
 
 const wordStyle = { display: "block", fontSize: "clamp(48px,12vw,180px)", lineHeight: 0.86, letterSpacing: "-0.045em" };
 
@@ -333,17 +325,7 @@ export default function MediaPage() {
           label="06 / start a project"
           heading="Describe the shot"
           body="A route, a reveal, a property, an event, or a day on set. Tell me what it needs to feel like and I'll tell you how I'd fly it and what it costs."
-        >
-          <FieldRow>
-            <Field type="text" name="name" required placeholder="Name" autoComplete="name" />
-            <Field type="email" name="email" required placeholder="Email" autoComplete="email" />
-          </FieldRow>
-          <FieldRow>
-            <Field type="tel" name="phone" placeholder="Phone (optional)" autoComplete="tel" />
-            <ServiceSelect options={SERVICES} />
-          </FieldRow>
-          <Field as="textarea" name="message" required rows={3} placeholder="Location, the shot you're picturing, and when" />
-        </ContactSection>
+        />
       </main>
       <Footer current="media" />
       <VideoModal />

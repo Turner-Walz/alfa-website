@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Hud from "../components/Hud";
 import PageMotion from "../components/PageMotion";
-import { ContactSection, Faq, Field, FieldRow, Footer, Hero, ServiceSelect } from "../components/sections";
+import { ContactSection, Faq, Footer, Hero } from "../components/sections";
 import { Chips, Eyebrow, Marquee, ParallaxImage, SecHead, Split } from "../components/ui";
 import { OPEN_GRAPH } from "../lib/site";
 
@@ -98,14 +98,6 @@ const FAQ = [
   { q: "Can you document land before construction starts?", a: "Yes. Land documentation captures a property's current condition so you have a baseline for planning, permitting, and comparison over time." },
 ];
 
-const SERVICE_OPTIONS = [
-  "Construction progress — monthly",
-  "Construction progress — one-time",
-  "Land documentation",
-  "Mapping",
-  "Inspection support",
-  "Multiple sites",
-];
 
 const wordStyle = { display: "block", fontSize: "clamp(48px,12vw,180px)", lineHeight: 0.86, letterSpacing: "-0.045em" };
 
@@ -259,17 +251,7 @@ export default function ConstructionPage() {
           label="06 / request a quote"
           heading="Send the site and the schedule"
           body="Address, what stage it's at, and how often you want it flown. You'll get pricing in writing before anything is booked."
-        >
-          <FieldRow>
-            <Field type="text" name="name" required placeholder="Name" autoComplete="name" />
-            <Field type="text" name="company" placeholder="Company" autoComplete="organization" />
-          </FieldRow>
-          <FieldRow>
-            <Field type="email" name="email" required placeholder="Email" autoComplete="email" />
-            <ServiceSelect options={SERVICE_OPTIONS} />
-          </FieldRow>
-          <Field as="textarea" name="message" required rows={3} placeholder="Site address, current stage, and how often you want it flown" />
-        </ContactSection>
+        />
       </main>
       <Footer current="construction" />
       <PageMotion />
