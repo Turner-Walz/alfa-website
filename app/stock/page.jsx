@@ -52,7 +52,7 @@ function ComingSoon() {
               ]}
             />
             <h1 className="display" style={{ fontSize: "clamp(44px,7.4vw,118px)", lineHeight: 0.9, letterSpacing: "-0.04em", maxWidth: "13ch", textWrap: "balance" }}>
-              The Verde Valley from above, coming soon
+              Stock footage coming soon
             </h1>
             <div className="auto-grid" style={{ "--min": "290px", gap: 34, alignItems: "end", maxWidth: 1040 }}>
               <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "var(--muted-d1)", maxWidth: "48ch", textWrap: "pretty" }}>
