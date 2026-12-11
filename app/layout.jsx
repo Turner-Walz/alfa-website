@@ -1,6 +1,5 @@
 import { Archivo, JetBrains_Mono } from "next/font/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next"; // ADDED
+import Script from "next/script";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
 import SmoothScroll from "./components/SmoothScroll";
@@ -36,8 +35,12 @@ export default function RootLayout({ children }) {
         {children}
         <Cursor />
         <SmoothScroll />
-        <SpeedInsights />
-        <Analytics /> {/* ADDED */}
+        {/* Cloudflare Web Analytics: visitors and page speed, no cookies */}
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "30da889077ca4c6d82b4019fb3f6e1c4"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

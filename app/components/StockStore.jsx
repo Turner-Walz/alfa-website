@@ -408,7 +408,8 @@ function Cart({ open, cart, onClose, onRemove, onLicense, onSwap }) {
           ))}
         </div>
         <div className="stock-drawer-foot">
-          <div className="stock-total"><span>Total</span><span>{money(total)}</span></div>
+          <div className="stock-total"><span>Subtotal</span><span>{money(total)}</span></div>
+          <span className="form-note">Arizona sales tax (6.35%) is added at checkout.</span>
           <input
             className="field"
             type="text"
@@ -421,11 +422,11 @@ function Cart({ open, cart, onClose, onRemove, onLicense, onSwap }) {
           <label className="stock-agree">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
             <span>
-              I agree to the <a href="#licensing" onClick={onClose}>ALFA license</a> for each item in my order.
+              I agree to the <a href="/stock/terms" target="_blank" rel="noopener">ALFA license terms</a> for each item in my order.
             </span>
           </label>
           <button type="button" className="pill pill-solid stock-btn" disabled={!cart.length || status.state === "sending"} onClick={checkout}>
-            {status.state === "sending" ? "opening checkout…" : `checkout · ${money(total)} ●`}
+            {status.state === "sending" ? "opening checkout…" : `checkout · ${money(total)} + tax ●`}
           </button>
           {status.msg && <span className="form-note" role="alert" style={{ color: "var(--orange)" }}>{status.msg}</span>}
           <span className="form-note">Secure card payment by Stripe. Download links arrive by email right after payment.</span>

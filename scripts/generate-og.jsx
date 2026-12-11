@@ -1,28 +1,35 @@
+// Generates the static Open Graph share images (app/*/opengraph-image.png).
+// Run after changing a background or headline:  npm run og
+// Static files work the same on any host and cost nothing per request.
+import React from "react";
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const OG_SIZE = { width: 1200, height: 630 };
+const OG_SIZE = { width: 1200, height: 630 };
+const root = process.cwd();
 
-// Archivo 800 for the headline. Falls back to the built-in font if Google Fonts
-// is unreachable at build time.
-async function loadArchivo() {
-  try {
-    const css = await (
-      await fetch("https://fonts.googleapis.com/css2?family=Archivo:wght@800&display=swap", {
-        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 6.1)" },
-      })
-    ).text();
-    const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    if (!url) return null;
-    return await (await fetch(url)).arrayBuffer();
-  } catch {
-    return null;
-  }
-}
+const PAGES = [
+  {
+    route: "media",
+    background: "og/media-bg.jpg",
+    label: "Media",
+    title: "Content that elevates your brand",
+    alt: "ALFA Drone Solutions, drone media: FPV fly-throughs, listings, events and brand content",
+  },
+  {
+    route: "construction",
+    background: "og/construction-bg.jpg",
+    label: "Documentation",
+    title: "A record of every change on site",
+    alt: "ALFA Drone Solutions, construction progress documentation, land documentation and RTK mapping",
+  },
+];
+
+const fontFile = join(root, "node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff");
 
 export async function renderOg({ background, label, title }) {
-  const [bg, font] = await Promise.all([readFile(join(process.cwd(), "public", background)), loadArchivo()]);
+  const [bg, font] = await Promise.all([readFile(join(root, "public", background)), readFile(fontFile)]);
   const src = `data:image/jpeg;base64,${bg.toString("base64")}`;
 
   return new ImageResponse(
@@ -65,4 +72,13 @@ export async function renderOg({ background, label, title }) {
     ),
     { ...OG_SIZE, fonts: font ? [{ name: "Archivo", data: font, weight: 800, style: "normal" }] : undefined }
   );
+}
+
+
+for (const page of PAGES) {
+  const res = await renderOg(page);
+  const png = Buffer.from(await res.arrayBuffer());
+  await writeFile(join(root, "app", page.route, "opengraph-image.png"), png);
+  await writeFile(join(root, "app", page.route, "opengraph-image.alt.txt"), page.alt);
+  console.log(`app/${page.route}/opengraph-image.png  ${png.length} bytes`);
 }

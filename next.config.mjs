@@ -4,10 +4,10 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },
-  // apex → www is already handled by the Vercel domain settings.
+  // apex → www is handled by a Cloudflare redirect rule on the zone.
   async redirects() {
     return [{ source: "/about", destination: "/#pilot", permanent: true }];
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

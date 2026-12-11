@@ -27,8 +27,7 @@ export default function PrivacyPage() {
       <p style={{ ...p, opacity: 0.6 }}>Last updated {UPDATED}</p>
 
       <p style={p}>
-        This site is run by ALFA Drone Solutions LLC, doing business as A Look From Above, based in
-        Cornville, Arizona. This page explains what information the site collects, why, and what
+        This site is run by ALFA Drone Solutions LLC, based in Cornville, Arizona. This page explains what information the site collects, why, and what
         you can do about it.
       </p>
 
@@ -45,20 +44,35 @@ export default function PrivacyPage() {
         about that work.
       </p>
 
+      <h2 style={h2}>Stock purchases</h2>
+      <p style={p}>
+        When you buy a stock photo or video, payment is handled by Stripe. You enter your card
+        details on Stripe’s checkout page, and we never see or store your full card number. Stripe
+        sends us your name, email, billing address, and what you bought, along with any business name
+        you enter. We use this to deliver your files, email your download links and license
+        details, keep records of who holds each license, and meet tax and accounting requirements.
+        Stripe’s handling of your information is described in{" "}
+        <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">
+          Stripe’s Privacy Policy
+        </a>
+        . Purchased files are stored with Cloudflare and delivered through download links that
+        expire.
+      </p>
+
       <h2 style={h2}>Information collected automatically</h2>
       <ul style={ul}>
         <li>
-          <strong>Site analytics.</strong> We use Vercel Web Analytics to count visits and see which
-          pages are viewed, which sites referred visitors, and general device and country
+          <strong>Site analytics.</strong> We use Cloudflare Web Analytics to count visits and see
+          which pages are viewed, which sites referred visitors, and general device and country
           information. It does not use cookies and does not identify you personally.
         </li>
         <li>
-          <strong>Performance data.</strong> Vercel Speed Insights measures how quickly pages load
-          so we can keep the site fast. It does not identify you personally.
+          <strong>Performance data.</strong> Cloudflare Web Analytics also measures how quickly pages
+          load so we can keep the site fast. It does not identify you personally.
         </li>
         <li>
-          <strong>Hosting logs.</strong> Our host, Vercel, keeps standard server logs, including IP
-          addresses, to operate and secure the site.
+          <strong>Hosting logs.</strong> Our host, Cloudflare, keeps standard server logs, including
+          IP addresses, to operate and secure the site.
         </li>
       </ul>
 
@@ -87,7 +101,8 @@ export default function PrivacyPage() {
       <h2 style={h2}>How long we keep it</h2>
       <p style={p}>
         We keep inquiry emails for as long as needed to respond, complete any work, and maintain
-        normal business records.
+        normal business records. We keep stock purchase records for as long as the license they
+        record is in effect, and as long as tax and accounting rules require.
       </p>
 
       <h2 style={h2}>Your choices</h2>

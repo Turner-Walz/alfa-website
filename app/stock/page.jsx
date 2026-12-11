@@ -74,6 +74,7 @@ export default function StockPage() {
                 Two licenses, plain terms
               </Split>
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--muted-d1)", maxWidth: "40ch" }}>{LICENSE_LIMITS}</p>
+              <a href="/stock/terms" className="pill" style={{ justifySelf: "start" }}>full license terms and refunds ●</a>
             </div>
             <div className="grid" style={{ gap: 18 }}>
               {Object.entries(LICENSES).map(([key, l], i) => (

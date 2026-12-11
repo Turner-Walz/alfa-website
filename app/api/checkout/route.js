@@ -5,6 +5,9 @@ import { ASSET_BY_ID, CITIES, LICENSES, cityAssets, encodeCart, linePrice, norma
 // never from the browser, so a tampered cart can't change what anyone pays.
 // Needs STRIPE_SECRET_KEY (use a sk_test_ key until you go live). Without it the
 // route answers 503 not_configured and the cart tells the buyer to email instead.
+// STRIPE_TAX_RATE_ID (optional): a Stripe Tax Rate (Arizona TPT, 6.35%, exclusive)
+// added to every line. Stripe shows it as a separate tax line on checkout and the
+// receipt, and the QuickBooks connector books it as sales tax, not income.
 
 const MAX_LINES = 40;
 
@@ -36,6 +39,7 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
+  const taxRate = process.env.STRIPE_TAX_RATE_ID;
   const origin = new URL(request.url).origin;
   const business = typeof body.business === "string" ? body.business.trim().slice(0, 120) : "";
 
@@ -54,6 +58,7 @@ export async function POST(request) {
     form.set(`line_items[${i}][price_data][unit_amount]`, String(linePrice(l) * 100));
     form.set(`line_items[${i}][price_data][product_data][name]`, lineName(l));
     form.set(`line_items[${i}][price_data][product_data][description]`, lineDescription(l));
+    if (taxRate) form.set(`line_items[${i}][tax_rates][0]`, taxRate);
   });
 
   try {
