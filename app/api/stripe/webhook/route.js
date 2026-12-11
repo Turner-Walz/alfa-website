@@ -58,6 +58,7 @@ export async function POST(request) {
         ? { title: `${CITIES[l.bundle].name} Collection`, kind: "collection", license: "Standard", price: linePrice(l) }
         : { title: ASSET_BY_ID[l.id].title, kind: ASSET_BY_ID[l.id].kind, license: LICENSES[l.license].label, price: linePrice(l) }
     ),
+    tax: (s.total_details?.amount_tax || 0) / 100,
     total: (s.amount_total || 0) / 100,
     orderUrl: `${new URL(request.url).origin}/stock/success?session_id=${s.id}`,
   };
