@@ -1,7 +1,7 @@
 /**
  * Generate poster images from video files
  * This script uses canvas to extract frames from videos
- * Run with: node scripts/generate-posters.js
+ * Run with: node scripts/generate-posters.cjs
  */
 
 const fs = require('fs');

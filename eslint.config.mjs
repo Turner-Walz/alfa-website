@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Cloudflare / vinext build output and the standalone CommonJS helper script:
+    ".cloudflare/**",
+    "dist/**",
+    ".vinext/**",
+    "scripts/*.cjs",
   ]),
 ]);
 
