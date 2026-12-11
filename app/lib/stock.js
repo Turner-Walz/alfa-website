@@ -16,6 +16,10 @@
 // collections section, the cart's "switch to the collection" offer and checkout support.
 export const COLLECTIONS_ENABLED = false;
 
+// While false, /stock shows a "coming soon" page and /api/checkout refuses orders.
+// Flip to true once the real catalog is in and Stripe live keys are set on the Worker.
+export const STORE_OPEN = false;
+
 export const PRICES = {
   video: { standard: 79, extended: 249 },
   photo: { standard: 39, extended: 119 },

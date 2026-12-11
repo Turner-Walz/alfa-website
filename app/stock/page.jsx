@@ -3,12 +3,13 @@ import PageMotion from "../components/PageMotion";
 import StockStore from "../components/StockStore";
 import { ContactSection, Faq, Footer } from "../components/sections";
 import { Eyebrow, SecHead, Split } from "../components/ui";
-import { COLLECTIONS_ENABLED, LICENSES, LICENSE_LIMITS, PRICES, money } from "../lib/stock";
+import { COLLECTIONS_ENABLED, LICENSES, LICENSE_LIMITS, PRICES, STORE_OPEN, money } from "../lib/stock";
 import { OPEN_GRAPH } from "../lib/site";
 
 const TITLE = "Sedona & Verde Valley Drone Stock Footage and Photos";
-const DESCRIPTION =
-  "License aerial video and full-resolution photos of Sedona and the Verde Valley. Preview every clip, buy only what you need, download right after checkout.";
+const DESCRIPTION = STORE_OPEN
+  ? "License aerial video and full-resolution photos of Sedona and the Verde Valley. Preview every clip, buy only what you need, download right after checkout."
+  : "Licensed aerial video and photos of Sedona and the Verde Valley, coming soon from ALFA Drone Solutions. Need footage now? Ask about custom licensing.";
 
 export const metadata = {
   title: TITLE,
@@ -35,7 +36,50 @@ const FAQ = [
 ];
 
 
+// Shown while STORE_OPEN is false: a short teaser plus the custom licensing form.
+function ComingSoon() {
+  return (
+    <>
+      <Hud label="stock" sections={[{ id: "top", label: "intro" }, { id: "contact", label: "custom" }]} />
+      <main id="main">
+        <section id="top" className="dark px stock-hero">
+          <div className="wrap grid" style={{ gap: 30 }}>
+            <Eyebrow
+              items={[
+                { text: "stock" },
+                { text: "coming soon" },
+                { text: "sedona & the verde valley", teal: true },
+              ]}
+            />
+            <h1 className="display" style={{ fontSize: "clamp(44px,7.4vw,118px)", lineHeight: 0.9, letterSpacing: "-0.04em", maxWidth: "13ch", textWrap: "balance" }}>
+              The Verde Valley from above, coming soon
+            </h1>
+            <div className="auto-grid" style={{ "--min": "290px", gap: 34, alignItems: "end", maxWidth: 1040 }}>
+              <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "var(--muted-d1)", maxWidth: "48ch", textWrap: "pretty" }}>
+                A library of licensed aerial video and photos of Sedona, Cottonwood and Clarkdale is on the way. Preview any shot, pick a license, and download the full-resolution file right after checkout.
+              </p>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <a data-magnet href="#contact" className="pill pill-solid">need footage now? ●</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <ContactSection
+          quoteline="Need a specific shot?"
+          label="02 / custom licensing"
+          heading="License something custom"
+          body="Looking for a location, a season or a shot before the library opens? Tell me what you need and you'll have a quote the same day."
+        />
+      </main>
+      <Footer current="stock" />
+      <PageMotion />
+    </>
+  );
+}
+
 export default function StockPage() {
+  if (!STORE_OPEN) return <ComingSoon />;
   return (
     <>
       <Hud label="stock" sections={SECTIONS} />

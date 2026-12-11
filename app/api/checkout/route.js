@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ASSET_BY_ID, CITIES, LICENSES, cityAssets, encodeCart, linePrice, normalizeCart } from "../../lib/stock";
+import { ASSET_BY_ID, CITIES, LICENSES, STORE_OPEN, cityAssets, encodeCart, linePrice, normalizeCart } from "../../lib/stock";
 
 // Starts a Stripe Checkout session for the cart. Prices come from app/lib/stock.js,
 // never from the browser, so a tampered cart can't change what anyone pays.
@@ -22,6 +22,7 @@ const lineDescription = (l) =>
       : "Full-resolution aerial photo, no watermark";
 
 export async function POST(request) {
+  if (!STORE_OPEN) return NextResponse.json({ ok: false, error: "store_closed" }, { status: 503 });
   let body;
   try {
     body = await request.json();
