@@ -8,7 +8,7 @@ import { OPEN_GRAPH } from "../lib/site";
 
 const TITLE = "Sedona & Verde Valley Drone Stock Footage and Photos";
 const DESCRIPTION =
-  "License 4K aerial video and full-resolution drone photos of Sedona, Cottonwood and Clarkdale. Preview every clip, buy only what you need, download right after checkout.";
+  "License aerial video and full-resolution photos of Sedona and the Verde Valley. Preview every clip, buy only what you need, download right after checkout.";
 
 export const metadata = {
   title: TITLE,
@@ -28,7 +28,7 @@ const SECTIONS = [
 
 const FAQ = [
   { q: "How do I get my files?", a: "Right after payment you get a confirmation page and an email with a download link for each file you bought. Links stay active for 7 days, and you can email for a fresh link any time after that." },
-  { q: "What's the difference between the previews and what I download?", a: "Previews are watermarked and reduced to 720p so you can judge the shot. Your download is the full 4K video or full-resolution photo with no watermark." },
+  { q: "What's the difference between the previews and what I download?", a: "Previews are watermarked and reduced in size so you can judge the shot. Your download is the original full-resolution file with no watermark. Each listing shows its exact resolution." },
   { q: "Which license do I need?", a: "Standard covers your own website, social media, listings, presentations and videos. Choose Extended for paid ads, broadcast or TV, or if you're making something for a client." },
   { q: "Can I get a shot that isn't in the catalog?", a: "Yes. Send the location and what you're picturing through the form below. Custom shoots and exclusive licenses are quoted per project." },
   { q: "Is the footage legally flown?", a: "Every clip is flown by an FAA Part 107 certified, insured commercial pilot, within airspace and land-use rules for the location." },
@@ -45,8 +45,8 @@ export default function StockPage() {
             <Eyebrow
               items={[
                 { text: "stock" },
-                { text: "4k aerial video · full-res photos" },
-                { text: "sedona · cottonwood · clarkdale", teal: true },
+                { text: "aerial video · full-res photos" },
+                { text: "sedona & the verde valley", teal: true },
               ]}
             />
             <h1 className="display" style={{ fontSize: "clamp(44px,7.4vw,118px)", lineHeight: 0.9, letterSpacing: "-0.04em", maxWidth: "13ch", textWrap: "balance" }}>

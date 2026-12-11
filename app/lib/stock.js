@@ -1,12 +1,14 @@
 // Stock catalog: the single source of truth for what is for sale and what it costs.
 // The checkout route prices every order from this file, never from the browser.
 //
-// SAMPLE DATA: titles, prices and placeholder scenes are stand-ins until real
-// clips are uploaded. When an asset gets real files, add:
-//   thumb:    "<STOCK_PREVIEW_URL>/<id>.jpg"   watermarked still (public bucket)
-//   preview:  "<STOCK_PREVIEW_URL>/<id>.mp4"   watermarked 720p clip (public bucket, video only)
-//   original: "<city>/<file name>"            key in the PRIVATE originals bucket
-//   file:     "<download file name>"          what the buyer's download is called
+// Each asset with real files carries:
+//   thumb:    "/stock/<id>.jpg"     watermarked preview image (public, served with the site)
+//   preview:  "/stock/<id>.mp4"     watermarked 720p clip (video only)
+//   original: "<key>"              key in the PRIVATE originals bucket (alfa-stock-originals)
+//   file:     "<download name>"    what the buyer's download is called
+//   badge / format                  short and long labels for the actual file (resolution, length)
+//   tall: true                      portrait-shaped asset; previews show it whole instead of cropped
+// Watermarked previews are made from the originals by the stock pipeline script.
 // Full-resolution originals never go in /public or the previews bucket.
 
 // City collections (one price for every asset in a city) are built but switched
@@ -49,24 +51,17 @@ export const CITIES = {
   clarkdale: { name: "Clarkdale", bundle: 169 },
 };
 
+// TEST CATALOG (Dec 2026): Turner's first real files, to see the store with real media.
+// Titles and prices are placeholders he expects to replace.
 export const ASSETS = [
-  // TEST ONLY: sd1 points at a small text file in the originals bucket so a test order can prove downloads work.
-  { id: "sd1", title: "Red Rock Sunrise Reveal", city: "sedona", kind: "video", duration: "0:20", mood: "sunrise", terrain: "mesa", desc: "Slow rise over the treeline to reveal sunlit red rock formations at first light.", original: "test/ALFA-test-download.txt", file: "ALFA-test-download.txt" },
-  { id: "sd2", title: "Golden Hour Orbit", city: "sedona", kind: "video", duration: "0:25", mood: "golden", terrain: "mesa", desc: "Slow orbit around a red rock formation in warm evening light." },
-  { id: "sd3", title: "Uptown Sedona Wide Aerial", city: "sedona", kind: "video", duration: "0:20", mood: "midday", terrain: "mesatown", desc: "High, wide pass over town with the red rocks behind. No single business leads the frame." },
-  { id: "sd4", title: "Oak Creek Canyon Corridor", city: "sedona", kind: "video", duration: "0:30", mood: "golden", terrain: "canyon", desc: "Forward flight following the creek through fall color between canyon walls." },
-  { id: "sd5", title: "Monsoon Clouds Over the Red Rocks", city: "sedona", kind: "video", duration: "0:15", mood: "storm", terrain: "mesa", desc: "Storm clouds building over the skyline during monsoon season." },
-  { id: "sd6", title: "Red Rock Panorama", city: "sedona", kind: "photo", mood: "midday", terrain: "mesa", desc: "Wide panoramic view of the Sedona skyline. Web and print ready." },
-  { id: "sd7", title: "Sedona Sunset", city: "sedona", kind: "photo", mood: "dusk", terrain: "mesa", desc: "Red rocks under a clear sunset sky." },
-  { id: "sd8", title: "Snow on the Red Rocks", city: "sedona", kind: "photo", mood: "snow", terrain: "mesa", desc: "Fresh winter snow on the red rock formations." },
-  { id: "cw1", title: "Old Town Overhead Pass", city: "cottonwood", kind: "video", duration: "0:25", mood: "golden", terrain: "town", desc: "High overhead pass along Old Town at golden hour, wide enough that no storefront leads the frame." },
-  { id: "cw2", title: "Verde River Greenway", city: "cottonwood", kind: "video", duration: "0:30", mood: "midday", terrain: "river", desc: "Low, smooth flight following the Verde River through the cottonwood trees." },
-  { id: "cw3", title: "Valley Sunrise Over Cottonwood", city: "cottonwood", kind: "photo", mood: "sunrise", terrain: "hills", desc: "Morning light across the valley with Mingus Mountain behind." },
-  { id: "cw4", title: "River Bend at Golden Hour", city: "cottonwood", kind: "photo", mood: "golden", terrain: "river", desc: "Warm light on a slow bend of the Verde River." },
-  { id: "cl1", title: "Clarkdale Hillside Overview", city: "clarkdale", kind: "video", duration: "0:20", mood: "midday", terrain: "town", desc: "Wide overview of the historic hillside town and the valley beyond." },
-  { id: "cl2", title: "Morning Fog Over Clarkdale", city: "clarkdale", kind: "video", duration: "0:15", mood: "fog", terrain: "hills", desc: "Low fog lifting off the valley floor at sunrise." },
-  { id: "cl3", title: "Mingus Mountain Backdrop", city: "clarkdale", kind: "photo", mood: "dusk", terrain: "hills", desc: "Mingus Mountain at dusk above the Clarkdale hills." },
-  { id: "cl4", title: "Clarkdale Rooftops at Dusk", city: "clarkdale", kind: "photo", mood: "dusk", terrain: "town", desc: "Rooftops and streets as the town lights come on." },
+  { id: "sd01", title: "Coffee Pot Rock in the Clouds", city: "sedona", kind: "video", duration: "0:13", badge: "Vertical HD video · 0:13", format: "Vertical HD video (1080×1920)", tall: true, desc: "Coffee Pot Rock rising out of low storm clouds over West Sedona. Shot vertical for Reels, TikTok and Shorts.", thumb: "/stock/sd01.jpg", preview: "/stock/sd01.mp4", original: "Sedona_coffeepot.mp4", file: "ALFA-Coffee-Pot-Rock-in-the-Clouds.mp4" },
+  { id: "sd02", title: "Fog on the Red Rock Cliffs", city: "sedona", kind: "photo", badge: "Full-res photo · vertical", format: "Full-resolution photo (3711×5566)", tall: true, desc: "Storm fog pouring over sheer red rock cliffs, framed by juniper branches.", thumb: "/stock/sd02.jpg", original: "Portrait-2.jpg", file: "ALFA-Fog-on-the-Red-Rock-Cliffs.jpg" },
+  { id: "sd03", title: "Storm Clouds Over the Sedona Spires", city: "sedona", kind: "photo", badge: "Full-res photo · 33 MP", format: "Full-resolution photo (7008×4672)", desc: "Red rock spires half hidden in low cloud after a winter storm.", thumb: "/stock/sd03.jpg", original: "Portrait-5.jpg", file: "ALFA-Storm-Clouds-Over-the-Sedona-Spires.jpg" },
+  { id: "sd04", title: "Sugar Loaf Loop Trailhead", city: "sedona", kind: "photo", badge: "Full-res photo · vertical", format: "Full-resolution photo (4672×7008)", tall: true, desc: "Wooden trail sign for Sugar Loaf Loop and the summit, with red rock in the fog behind.", thumb: "/stock/sd04.jpg", original: "Portrait-7.jpg", file: "ALFA-Sugar-Loaf-Loop-Trailhead.jpg" },
+  { id: "sd05", title: "Clouds Settling Over Sedona", city: "sedona", kind: "photo", badge: "Full-res photo · 33 MP", format: "Full-resolution photo (7008×4672)", desc: "Wide view of the red rock skyline under a lid of storm cloud, green desert below.", thumb: "/stock/sd05.jpg", original: "Portrait-8.jpg", file: "ALFA-Clouds-Settling-Over-Sedona.jpg" },
+  { id: "sd06", title: "Agave Under a Stormy Sky", city: "sedona", kind: "photo", badge: "Full-res photo · 33 MP", format: "Full-resolution photo (7008×4672)", desc: "Blue-green agave in the foreground with grey storm sky and distant mesas.", thumb: "/stock/sd06.jpg", original: "Portrait-9.jpg", file: "ALFA-Agave-Under-a-Stormy-Sky.jpg" },
+  { id: "sd07", title: "Agave Close-Up, Sedona", city: "sedona", kind: "photo", badge: "Full-res photo · vertical", format: "Full-resolution photo (4672×7008)", tall: true, desc: "Close, low view of an agave's spiked leaves on red soil.", thumb: "/stock/sd07.jpg", original: "Portrait-10.jpg", file: "ALFA-Agave-Close-Up-Sedona.jpg" },
+  { id: "sd08", title: "Red Rock Trail and Prickly Pear", city: "sedona", kind: "photo", badge: "Full-res photo · vertical", format: "Full-resolution photo (3460×5190)", tall: true, desc: "Red slickrock trail winding through juniper, with prickly pear cactus in front.", thumb: "/stock/sd08.jpg", original: "Portrait-13.jpg", file: "ALFA-Red-Rock-Trail-and-Prickly-Pear.jpg" },
 ];
 
 export const ASSET_BY_ID = Object.fromEntries(ASSETS.map((a) => [a.id, a]));

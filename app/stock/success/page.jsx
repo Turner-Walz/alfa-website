@@ -74,7 +74,7 @@ export default async function StockSuccess({ searchParams }) {
                   <div className="grid" style={{ gap: 6 }}>
                     <span style={{ fontWeight: 700, fontSize: 18 }}>{asset.title}</span>
                     <span className="micro" style={{ color: "var(--muted-d2)" }}>
-                      {asset.kind === "video" ? "4K video" : "Full-resolution photo"} · {LICENSES[license].label} license · no watermark
+                      {asset.format || (asset.kind === "video" ? "4K video" : "Full-resolution photo")} · {LICENSES[license].label} license · no watermark
                     </span>
                   </div>
                   {url ? (

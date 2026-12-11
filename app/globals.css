@@ -403,6 +403,8 @@ button:hover > .frame .play, button:hover > .play { background: var(--orange); b
 /* ---------- stock store (/stock) ---------- */
 .stock-hero { padding-top: 170px; padding-bottom: 90px; }
 .stock-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.stock-preview-media.is-tall { aspect-ratio: auto; height: min(72svh, 760px); }
+.stock-preview-media.is-tall .stock-scene { object-fit: contain; }
 .stock-wm { font: 700 13px var(--sans); fill: #fff; fill-opacity: 0.4; letter-spacing: 0.04em; }
 .stock-pan { transform-box: fill-box; transform-origin: center; }
 .stock-thumb.is-video:hover .stock-pan, .stock-thumb.is-video:focus-visible .stock-pan, .stock-preview-media.is-playing .stock-pan {

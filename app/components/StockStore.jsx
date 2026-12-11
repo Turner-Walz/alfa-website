@@ -21,7 +21,7 @@ import {
 
 const STORAGE_KEY = "alfa-stock-cart-v1";
 const pad = (n) => String(n).padStart(2, "0");
-const kindLabel = (a) => (a.kind === "video" ? `4K video · ${a.duration}` : "Full-res photo");
+const kindLabel = (a) => a.badge || (a.kind === "video" ? `4K video · ${a.duration}` : "Full-res photo");
 
 // Real watermarked preview when the asset has one, drawn placeholder until then.
 function Media({ asset, uid, playing }) {
@@ -154,7 +154,7 @@ export default function StockStore() {
             <span className="aside" style={{ color: "var(--muted-l1)" }}>click any clip to preview it</span>
           </SecHead>
           <div className="stock-filters">
-            {[["all", "all locations"], ...Object.entries(CITIES).map(([k, c]) => [k, c.name])].map(([k, label]) => (
+            {[["all", "all locations"], ...Object.entries(CITIES).filter(([k]) => ASSETS.some((a) => a.city === k)).map(([k, c]) => [k, c.name])].map(([k, label]) => (
               <button key={k} type="button" className={city === k ? "filter is-on" : "filter"} aria-pressed={city === k} onClick={() => pick(setCity, k)}>
                 {label}
               </button>
@@ -267,13 +267,13 @@ function Preview({ asset, line, bundled, onClose, onAdd, onBundle }) {
           <button ref={closeRef} type="button" className="yt-close" onClick={onClose}>close ✕</button>
         </div>
         <div className="stock-preview-grid">
-          <div className={`stock-preview-media${animate ? " is-playing" : ""}`}>
+          <div className={`stock-preview-media${animate ? " is-playing" : ""}${asset.tall ? " is-tall" : ""}`}>
             <Media asset={asset} uid="p" playing />
             <span className="badge">{asset.kind === "video" ? "preview · 720p watermarked" : "preview · watermarked"}</span>
           </div>
           <div className="stock-preview-info">
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--muted-d1)" }}>{asset.desc}</p>
-            <span className="micro" style={{ color: "var(--muted-d2)" }}>{CITIES[asset.city].name} · {kindLabel(asset)}</span>
+            <span className="micro" style={{ color: "var(--muted-d2)" }}>{CITIES[asset.city].name} · {asset.format || kindLabel(asset)}</span>
             <fieldset className="stock-licenses">
               <legend className="label c-orange">license</legend>
               {Object.entries(LICENSES).map(([k, l]) => (
