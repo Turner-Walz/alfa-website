@@ -48,7 +48,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>Information collected automatically</h2>
       <ul style={ul}>
         <li>
-          <strong>Site analytics.</strong> We use Vercel Web Analytics to count visits and see which
+          <strong>Site analytics.</strong> We use Vercel Web Analytics and Cloudflare Web Analytics to count visits and see which
           pages are viewed, which sites referred visitors, and general device and country
           information. It does not use cookies and does not identify you personally.
         </li>
