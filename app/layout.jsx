@@ -35,12 +35,10 @@ export default function RootLayout({ children }) {
         {children}
         <Cursor />
         <SmoothScroll />
-        {/* Cloudflare Web Analytics: visitors and page speed, no cookies */}
-        <Script
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "30da889077ca4c6d82b4019fb3f6e1c4"}'
-          strategy="afterInteractive"
-        />
+        {/* Cloudflare Web Analytics: visitors and page speed, no cookies. Live domain only, so test and preview visits don't count. */}
+        <Script id="cf-web-analytics" strategy="afterInteractive">
+          {`if (location.hostname === "www.alookfromabove.co") { var s = document.createElement("script"); s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "30da889077ca4c6d82b4019fb3f6e1c4"}'); document.head.appendChild(s); }`}
+        </Script>
       </body>
     </html>
   );
