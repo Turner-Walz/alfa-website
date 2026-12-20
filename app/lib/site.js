@@ -3,7 +3,7 @@ export const SITE_NAME = "ALFA Drone Solutions";
 export const EMAIL = "hello@alookfromabove.co";
 export const PHONE_DISPLAY = "928-224-9426";
 export const PHONE_TEL = "+19282249426";
-export const INSTAGRAM = "https://www.instagram.com/alookfromabove_/";
+export const INSTAGRAM = "https://www.instagram.com/alfa_drone.co/";
 
 // Shared Open Graph fields; pages spread this and add their own title/url.
 // No images here: /media and /construction get theirs from opengraph-image.jsx,

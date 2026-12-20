@@ -57,7 +57,7 @@ export function ContactSection({ quoteline, label, heading, body }) {
           <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "var(--muted-d1)", maxWidth: "46ch", textWrap: "pretty" }}>{body}</p>
           <div className="grid mono" style={{ gap: 9, fontSize: 12, letterSpacing: "0.1em", color: "var(--muted-d2)" }}>
             <a href={`mailto:${EMAIL}`} style={{ color: "var(--text-light)" }}>{EMAIL}</a>
-            <a href={INSTAGRAM} style={{ color: "var(--text-light)" }}>instagram — @alookfromabove_</a>
+            <a href={INSTAGRAM} style={{ color: "var(--text-light)" }}>instagram — @alfa_drone.co</a>
             <span>cornville, az · northern arizona</span>
           </div>
         </div>
