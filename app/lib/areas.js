@@ -10,6 +10,8 @@ export const AREAS = [
     description: "Drone photo, video and 3D tours for Sedona listings, rentals and businesses, plus construction progress, land records and site maps. Part 107 certified and insured.",
     img: "/posters/montage.jpg",
     alt: "Red rock spire in Sedona, Arizona, filmed from a drone with the sun behind it",
+    // Looping clips for the top of the page; img above stays the hub card and share image.
+    clip: { src: "/brand-lift.mp4", poster: "/brand-lift-clinic.jpg", label: "Drone footage of a veterinary clinic in Sedona, Arizona" },
     card: "Vacation rentals, listings, local business and custom home builds in red rock country.",
     heading: "Sedona sells on the view. Show it.",
     intro: "In Sedona the setting is half of what people are paying for. A ground photo of the patio can't show how close the red rocks are. One shot from the air can, and the same goes for a hillside build with one narrow road in.",
@@ -27,7 +29,6 @@ export const AREAS = [
       ["documentation", "Maps & 3D models", "One overhead map of the whole site, or a 3D model you can turn around and look at from any side."],
     ],
     videos: [{ id: "Bsqh29oxDq8", title: "Sedona Aerial Reel", meta: "Sedona, AZ", img: "/posters/montage.jpg" }],
-    clip: { src: "/brand-lift.mp4", poster: "/brand-lift-clinic.jpg", title: "Veterinary Clinic", meta: "Brand lift clips", label: "Brand lift footage for a veterinary clinic in Sedona, Arizona" },
     quote: { q: "He shot and edited content for both my Airbnbs and executed my vision to perfection.", by: "Grace, Inspired Destinations" },
     flyingTitle: "Sedona takes some planning",
     flying: [

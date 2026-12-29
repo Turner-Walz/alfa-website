@@ -85,8 +85,13 @@ export default async function AreaPage({ params }) {
               </div>
             </div>
             {area.img && (
-              <div className="frame" style={{ height: "clamp(280px,40vw,500px)", border: "1px solid var(--ink-line)" }}>
-                <Image src={area.img} alt={area.alt} fill preload fetchPriority="high" sizes="(max-width: 760px) 100vw, 620px" style={{ objectFit: "cover" }} />
+              <div className="frame svc-media" style={{ height: "clamp(280px,40vw,500px)" }}>
+                <Image src={area.clip?.poster || area.img} alt={area.clip?.label || area.alt} fill preload fetchPriority="high" sizes="(max-width: 760px) 100vw, 620px" style={{ objectFit: "cover" }} />
+                {area.clip && (
+                  <div className="frame-fill">
+                    <LazyVideo src={area.clip.src} poster={posterSrc(area.clip.poster)} label={area.clip.label} />
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -127,15 +132,6 @@ export default async function AreaPage({ params }) {
                     <span className="mono" style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted-l2)" }}>{v.meta}</span>
                   </button>
                 ))}
-                {area.clip && (
-                  <div className="grid" style={{ gap: 12 }}>
-                    <div data-reveal className="svc-media" style={{ height: 300, border: "none" }}>
-                      <LazyVideo src={area.clip.src} poster={posterSrc(area.clip.poster)} label={area.clip.label} />
-                    </div>
-                    <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.01em" }}>{area.clip.title}</span>
-                    <span className="mono" style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted-l2)" }}>{area.clip.meta}</span>
-                  </div>
-                )}
                 {area.quote && (
                   <figure className="review" style={area.videos.length > 2 ? { gridColumn: "1 / -1" } : { minHeight: 300 }}>
                     <div className="grid" style={{ gap: 14 }}>
