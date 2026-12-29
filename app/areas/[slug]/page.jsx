@@ -122,8 +122,8 @@ export default async function AreaPage({ params }) {
               <div className="auto-grid" style={{ "--min": "300px", gap: 22, alignItems: "start" }}>
                 {area.videos.map((v) => (
                   <button key={v.id} type="button" className="item" data-yt={v.id} data-yt-title={v.title} data-yt-vertical={v.vertical ? "1" : undefined}>
-                    <span data-reveal className="frame" style={{ height: 300, background: "var(--ink)" }}>
-                      <ParallaxImage src={v.img} alt={v.title} sizes="(max-width: 760px) 100vw, 620px" />
+                    <span data-reveal className="frame" style={{ height: area.videos.length === 1 && !area.quote ? "clamp(280px,42vw,560px)" : 300, background: "var(--ink)" }}>
+                      <ParallaxImage src={v.img} alt={v.title} sizes={area.videos.length === 1 && !area.quote ? "100vw" : "(max-width: 760px) 100vw, 620px"} />
                       <span className="shade" />
                       <span className="play" />
                       {v.vertical && <span className="badge">vertical</span>}

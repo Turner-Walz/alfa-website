@@ -14,7 +14,7 @@ export const AREAS = [
     clip: { src: "/brand-lift.mp4", poster: "/brand-lift-clinic.jpg", label: "Drone footage of a veterinary clinic in Sedona, Arizona" },
     card: "Vacation rentals, listings, local business and custom home builds in red rock country.",
     heading: "Sedona sells on the view. Show it.",
-    intro: "In Sedona the setting is half of what people are paying for. A ground photo of the patio can't show how close the red rocks are. One shot from the air can, and the same goes for a hillside build with one narrow road in.",
+    intro: "From the ground, people see a building. From the air, they see where it sits: the road in, the neighborhood and the light over the valley. That works for a business, a listing or a build in progress.",
     jobsIntro: "For media, the job is getting the place and the view into the same story. For documentation, it's keeping people who can't visit every week up to date.",
     paths: {
       media: "Listings, vacation rentals, 3D tours, and finished clips for Sedona shops, clinics, hotels and galleries.",
@@ -29,7 +29,6 @@ export const AREAS = [
       ["documentation", "Maps & 3D models", "One overhead map of the whole site, or a 3D model you can turn around and look at from any side."],
     ],
     videos: [{ id: "Bsqh29oxDq8", title: "Sedona Aerial Reel", meta: "Sedona, AZ", img: "/posters/montage.jpg" }],
-    quote: { q: "He shot and edited content for both my Airbnbs and executed my vision to perfection.", by: "Grace, Inspired Destinations" },
     flyingTitle: "Sedona takes some planning",
     flying: [
       "The airport sits on a mesa in the middle of town, with jets and tour helicopters coming and going. I check every address against it before I promise a shot.",
