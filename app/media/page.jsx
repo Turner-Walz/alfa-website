@@ -210,13 +210,13 @@ export default function MediaPage() {
               <Service
                 tag="03 / 3D TOURS"
                 aside="add-on or standalone"
-                title="Walk it online"
+                title="Virtual tours"
                 media={
                   <div data-reveal className="svc-media">
                     <TourGraphic />
                   </div>
                 }
-                body="A 3D tour buyers and guests can walk through from their phone, room by room. Built in Matterport or Zillow 3D Home, depending on where your listing needs to show up."
+                body="A virtual tour buyers and guests can walk through from their phone, room by room. Built in Matterport or Zillow 3D Home, depending on where your listing needs to show up."
                 chips={["matterport", "zillow 3d home", "homes & rentals"]}
               />
               <Service

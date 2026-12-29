@@ -85,6 +85,10 @@ const DRONES = [
   { img: "/pavo20pro2.png", name: "BETAFPV Pavo20 Pro II", tag: "05 / micro fpv", use: "sub-250g", body: "Tiny enough to go anywhere. Light enough to fly over anyone." },
 ];
 
+const GROUND = [
+  { img: "/insta360x6.png", name: "Insta360 X6", tag: "06 / 360 camera", use: "virtual tours", body: "Captures the whole room from one spot, so buyers and guests can look around for themselves." },
+];
+
 const STATS = [
   { value: 2023, label: "flying arizona since" },
   { value: 5, label: "aircraft in the kit" },
@@ -143,6 +147,26 @@ const STEPS = [
 
 const workTitle = { margin: 0, fontSize: "clamp(25px,2.8vw,38px)", lineHeight: 1.03, letterSpacing: "-0.03em" };
 const workMeta = { fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase" };
+
+function GearCard({ img, name, tag, use, body }) {
+  return (
+    <article className="drone">
+      <div className="drone-img">
+        <div>
+          <DeferredImage src={img} alt={name} sizes="150px" style={{ objectFit: "contain" }} />
+        </div>
+      </div>
+      <div className="drone-body">
+        <div className="drone-meta">
+          <span className="c-orange">{tag}</span>
+          <span style={{ color: "#5c6068" }}>{use}</span>
+        </div>
+        <h3 className="display" style={{ fontSize: 21, letterSpacing: "-0.02em" }}>{name}</h3>
+        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--muted-d1)" }}>{body}</p>
+      </div>
+    </article>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -235,23 +259,9 @@ export default function HomePage() {
               <a data-magnet href="#contact" className="pill pill-solid" style={{ justifySelf: "start", padding: "17px 28px" }}>get a quote ●</a>
             </div>
             <div className="grid" style={{ gap: 16 }}>
-              {DRONES.map((d) => (
-                <article key={d.name} className="drone">
-                  <div className="drone-img">
-                    <div>
-                      <DeferredImage src={d.img} alt={d.name} sizes="150px" style={{ objectFit: "contain" }} />
-                    </div>
-                  </div>
-                  <div className="drone-body">
-                    <div className="drone-meta">
-                      <span className="c-orange">{d.tag}</span>
-                      <span style={{ color: "#5c6068" }}>{d.use}</span>
-                    </div>
-                    <h3 className="display" style={{ fontSize: 21, letterSpacing: "-0.02em" }}>{d.name}</h3>
-                    <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--muted-d1)" }}>{d.body}</p>
-                  </div>
-                </article>
-              ))}
+              {DRONES.map((d) => <GearCard key={d.name} {...d} />)}
+              <span className="mono c-teal" style={{ marginTop: 14, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase" }}>● and on the ground</span>
+              {GROUND.map((d) => <GearCard key={d.name} {...d} />)}
             </div>
           </div>
         </section>
