@@ -103,10 +103,10 @@ export function Faq({ items }) {
 }
 
 const FOOTER_LINKS = {
-  home: [{ href: "/media", label: "Media" }, { href: "/construction", label: "Documentation" }, { href: "/stock", label: "Stock" }],
-  media: [{ href: "/", label: "Home" }, { href: "/construction", label: "Documentation" }, { href: "/stock", label: "Stock" }],
-  construction: [{ href: "/", label: "Home" }, { href: "/media", label: "Media" }, { href: "/stock", label: "Stock" }],
-  stock: [{ href: "/", label: "Home" }, { href: "/media", label: "Media" }, { href: "/construction", label: "Documentation" }],
+  home: [{ href: "/media", label: "Media" }, { href: "/construction", label: "Documentation" }, { href: "/stock", label: "Stock" }, { href: "/areas", label: "Areas" }],
+  media: [{ href: "/", label: "Home" }, { href: "/construction", label: "Documentation" }, { href: "/stock", label: "Stock" }, { href: "/areas", label: "Areas" }],
+  construction: [{ href: "/", label: "Home" }, { href: "/media", label: "Media" }, { href: "/stock", label: "Stock" }, { href: "/areas", label: "Areas" }],
+  stock: [{ href: "/", label: "Home" }, { href: "/media", label: "Media" }, { href: "/construction", label: "Documentation" }, { href: "/areas", label: "Areas" }],
 };
 
 export function Footer({ current }) {
@@ -115,6 +115,7 @@ export function Footer({ current }) {
     { href: "/media", label: "Media" },
     { href: "/construction", label: "Documentation" },
     { href: "/stock", label: "Stock" },
+    { href: "/areas", label: "Areas" },
   ];
   return (
     <footer className="paper px" style={{ paddingTop: 64, paddingBottom: 52 }}>

@@ -24,7 +24,7 @@ export default function SiteNav() {
   const [panelTop, setPanelTop] = useState(60);
 
   // Every page has its own #contact form; anywhere else (404) goes home.
-  const quoteHref = PAGES.has(pathname) ? "#contact" : "/#contact";
+  const quoteHref = PAGES.has(pathname) || pathname?.startsWith("/areas") ? "#contact" : "/#contact";
 
   // Dark + blurred once scrolled; hides on scroll down past 300px, returns on scroll up.
   useEffect(() => {

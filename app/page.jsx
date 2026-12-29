@@ -282,6 +282,7 @@ export default function HomePage() {
         <section id="work" className="paper px" style={{ paddingTop: 40, paddingBottom: 120 }}>
           <div className="wrap">
             <SecHead label="04 / recent work" style={{ marginBottom: 48 }}>
+              <Link href="/areas" className="aside" style={{ color: "var(--muted-l1)" }}>areas i serve →</Link>
               <Link href="/media" className="aside" style={{ color: "var(--muted-l1)" }}>all media work →</Link>
             </SecHead>
             <Split style={{ margin: "0 auto 52px", fontSize: "clamp(36px,5.2vw,86px)", lineHeight: 0.93, letterSpacing: "-0.035em", maxWidth: "16ch", textAlign: "center" }}>

@@ -5,7 +5,7 @@ const U = 30;
 const iso = (x, y, z = 0) => [(x - y) * U * 0.866, (x + y) * U * 0.5 - z * U];
 const pts = (list) => list.map((p) => iso(...p).map((n) => n.toFixed(1)).join(",")).join(" ");
 
-const H = 1.7;
+const H = 1.25;
 // [x1, y1, x2, y2] in plan units; gaps between segments are the doorways.
 const WALLS = [
   [0, 0, 11, 0], [0, 0, 0, 7],
@@ -31,7 +31,7 @@ export default function TourGraphic() {
         <polygon
           key={`${x1}-${y1}-${x2}-${y2}`}
           points={pts([[x1, y1], [x2, y2], [x2, y2, H], [x1, y1, H]])}
-          fill={y1 === y2 ? "rgba(236,233,227,0.13)" : "rgba(236,233,227,0.07)"}
+          fill={y1 === y2 ? "#3a3e45" : "#2a2d33"}
           stroke="#a9a69f"
           strokeWidth="1.1"
           strokeLinejoin="round"
