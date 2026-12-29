@@ -38,15 +38,18 @@ const BUSINESS_SCHEMA = {
   priceRange: "$$",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Drone services",
+    name: "Media and documentation services",
     itemListElement: [
       "FPV fly-through video",
-      "Real estate drone photography & video",
+      "Real estate photography & video",
+      "3D virtual tours",
+      "Vacation rental brand videos",
       "Event drone coverage",
       "Brand content for small businesses",
       "Construction progress documentation",
       "Land documentation",
-      "Drone mapping & orthomosaics",
+      "Project completion photo & video",
+      "Drone mapping, orthomosaics & 3D models",
     ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   },
 };
@@ -59,7 +62,7 @@ const PATHS = [
     label: "01 / media",
     color: "var(--orange)",
     title: "Make it look incredible",
-    body: "FPV fly-throughs, listings, events, brand content, and a second pilot for crews that already have the vision.",
+    body: "Real estate photo and video, 3D tours, Airbnb brand videos, FPV fly-throughs, events, and content for small businesses.",
     cta: "view media",
   },
   {
@@ -69,7 +72,7 @@ const PATHS = [
     label: "02 / documentation",
     color: "var(--teal)",
     title: "Know what changed",
-    body: "Construction progress updates, land documentation for future planning, and mapping that tracks a site over time.",
+    body: "Construction progress updates, land documentation, project completion, and maps and 3D models that track a site over time.",
     cta: "view documentation",
   },
 ];
@@ -153,7 +156,7 @@ export default function HomePage() {
           bottom={
             <Marquee
               duration={26}
-              items={["real estate", "events", "photographers", "media teams", "general contractors", "land developers", "small business"]}
+              items={["real estate", "vacation rentals", "events", "photographers", "media teams", "general contractors", "land developers", "small business"]}
             />
           }
         >

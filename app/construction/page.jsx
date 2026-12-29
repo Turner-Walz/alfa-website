@@ -49,14 +49,23 @@ const SERVICES = [
   {
     tag: "03 / MAPPING",
     aside: "standalone or add-on",
-    title: ["Mapping", "over time"],
+    title: ["Maps &", "3D models"],
     img: "/construction/mapping.jpg",
     alt: "Drone mapping orthomosaic of a job site tracked over time",
-    body: "High-resolution orthomosaic maps flown on an RTK Matrice 4E (1cm horizontal accuracy) — stack them chronologically to track grading, stockpiles and phases. Not a licensed survey service.",
-    chips: ["site maps", "cut & fill checks", "phase comparison"],
+    body: "High-resolution orthomosaic maps flown on an RTK Matrice 4E (1cm horizontal accuracy) — stack them chronologically to track grading, stockpiles and phases. Need depth? The same site can be delivered as a textured 3D model. Not a licensed survey service.",
+    chips: ["site maps", "3d models", "phase comparison"],
   },
   {
-    tag: "04 / ON REQUEST",
+    tag: "04 / COMPLETION",
+    aside: "end of project",
+    title: ["Project", "completion"],
+    img: "/posters/commercial-building.jpg",
+    alt: "Aerial photo of a finished commercial building",
+    body: "The build is done, so show it off. Finished photos, a short promo video and before and after pairs you can put in front of the next client.",
+    chips: ["hero photos", "promo video", "before & after"],
+  },
+  {
+    tag: "05 / ON REQUEST",
     teal: true,
     aside: "as needed",
     title: ["Inspection", "support"],
@@ -149,7 +158,7 @@ export default function ConstructionPage() {
             <div className="sticky-col grid" style={{ top: 120, gap: 22 }}>
               <span className="label c-orange">02 / what i document</span>
               <Split style={{ fontSize: "clamp(32px,4.2vw,62px)", lineHeight: 0.96, letterSpacing: "-0.035em", maxWidth: "13ch" }}>
-                Four kinds of record
+                Five kinds of record
               </Split>
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--muted-d1)", maxWidth: "38ch" }}>
                 Flown on your schedule, delivered in dated folders, priced per site. Mix them however the project needs.
@@ -176,7 +185,7 @@ export default function ConstructionPage() {
                 </article>
               ))}
               <article className="svc-cta">
-                <span className="mono" style={{ fontSize: 11, letterSpacing: "0.16em" }}>05 / NEXT</span>
+                <span className="mono" style={{ fontSize: 11, letterSpacing: "0.16em" }}>06 / NEXT</span>
                 <h3 className="display" style={{ fontSize: "clamp(26px,3vw,40px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
                   Send the address and the schedule
                 </h3>

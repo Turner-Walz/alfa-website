@@ -6,7 +6,8 @@ import { prefersReducedMotion, refreshScroll } from "../lib/motion";
 const pad = (n) => String(n).padStart(2, "0");
 
 // Filter pills for the server-rendered portfolio grid. Items are matched by
-// [data-item][data-cat] inside the same <section>.
+// [data-item][data-cat] inside the same <section>; data-cat can hold several,
+// separated by spaces.
 export default function PortfolioFilters({ filters, total }) {
   const ref = useRef(null);
   const [current, setCurrent] = useState("all");
@@ -17,7 +18,7 @@ export default function PortfolioFilters({ filters, total }) {
     const items = ref.current?.closest("section")?.querySelectorAll("[data-item]") || [];
     let count = 0;
     items.forEach((it) => {
-      const match = cat === "all" || it.dataset.cat === cat;
+      const match = cat === "all" || it.dataset.cat.split(" ").includes(cat);
       it.hidden = !match;
       if (!match) return;
       count++;

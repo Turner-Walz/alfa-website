@@ -4,14 +4,15 @@ import LazyVideo from "../components/LazyVideo";
 import ListingSlideshow from "../components/ListingSlideshow";
 import PageMotion from "../components/PageMotion";
 import PortfolioFilters from "../components/PortfolioFilters";
+import TourGraphic from "../components/TourGraphic";
 import VideoModal from "../components/VideoModal";
 import { ContactSection, Faq, Footer, Hero, VideoBackdrop, posterSrc } from "../components/sections";
 import { Chips, Eyebrow, JsonLd, ParallaxImage, SecHead, Split } from "../components/ui";
 import { INSTAGRAM, OPEN_GRAPH } from "../lib/site";
 
-const TITLE = "FPV Fly-Throughs & Drone Video for Real Estate & Events in AZ";
+const TITLE = "Real Estate Photo, 3D Tours & FPV Drone Video in Northern AZ";
 const DESCRIPTION =
-  "Cinematic FPV fly-throughs, real estate listings, event coverage and brand content in Sedona, Cottonwood, Prescott & Phoenix. Drone media from $150.";
+  "Real estate photo and video, 3D tours, Airbnb brand videos, FPV fly-throughs and event coverage in Sedona, Cottonwood, Prescott & Phoenix. Drone media from $150.";
 
 export const metadata = {
   title: TITLE,
@@ -44,6 +45,7 @@ const LISTING_SLIDES = [
 
 const WHO = [
   ["Realtors & builders", "Listings that show the lot, the view and the drive up — not just four walls."],
+  ["Vacation rental hosts", "A video that sells the stay, plus photos and clips for your listing, your site and social."],
   ["Small business", "One shoot, then months of footage for social, your site and ads."],
   ["Photographers", "Add aerial to a package without buying an aircraft or a license. Raw files, your edit."],
   ["Media teams", "A pilot who takes direction, works to a shot list and stays out of frame."],
@@ -52,10 +54,10 @@ const WHO = [
 ];
 
 const PORTFOLIO = [
-  { id: "N8lq8gS1a20", title: "Commercial Building Flythrough", cat: "fpv", meta: "Phoenix, AZ • Cinematic FPV", img: "/posters/commercial-building.jpg", date: "2026-05-07T18:00:42-07:00" },
+  { id: "N8lq8gS1a20", title: "Commercial Building Flythrough", cat: "fpv", property: true, meta: "Phoenix, AZ • Cinematic FPV", img: "/posters/commercial-building.jpg", date: "2026-05-07T18:00:42-07:00" },
   { id: "bNwrwLim6cA", title: "Choice Roofing", cat: "business", meta: "Cottonwood, AZ • Brand Video", vertical: true, date: "2026-05-07T18:40:16-07:00" },
   { id: "Bi9FKKsMyBI", title: "Verde Valley Fair 2026", cat: "fpv", meta: "Cottonwood, AZ • FPV Flyover", date: "2026-05-07T18:24:19-07:00" },
-  { id: "2xuluLFEzdo", title: "The Halliday House", cat: "fpv", meta: "Cornville, AZ • Vacation Rental", img: "/posters/halliday-house.jpg", date: "2026-04-21T09:46:03-07:00" },
+  { id: "2xuluLFEzdo", title: "The Halliday House", cat: "fpv", property: true, meta: "Cornville, AZ • Vacation Rental", img: "/posters/halliday-house.jpg", date: "2026-04-21T09:46:03-07:00" },
   { id: "GIJsdV0fzwY", title: "Cornville Swap Meet", cat: "business", meta: "Cornville, AZ • Event Reel", img: "/posters/swapmeet.jpg", vertical: true, date: "2026-05-07T18:55:36-07:00" },
   { id: "BtMy19MHvlU", title: "Northern Arizona PT Clinic", cat: "business", meta: "Cottonwood, AZ", date: "2026-01-26T10:21:31-08:00" },
   { id: "Y5r-9wg8KeE", title: "FPV Truck Video", cat: "fpv", meta: "Cinematic FPV • Dirt road", img: "/posters/fpv-truck.jpg", date: "2026-01-26T10:24:47-08:00" },
@@ -80,6 +82,8 @@ const FAQ = [
   { q: "How much does drone video cost?", a: "Drone media starts at $150. The final price depends on scope, location, and deliverables, like editing, color grading, and the number of finished clips or photos. Send a few details through the form below and you'll get a clear quote." },
   { q: "Are you licensed and insured?", a: "Yes. ALFA Drone Solutions is FAA Part 107 certified and insured for commercial drone work." },
   { q: "What areas do you serve?", a: "Northern Arizona: Sedona, Cottonwood and the Verde Valley, Prescott, and Flagstaff. Also Phoenix and anywhere else in Arizona by request." },
+  { q: "Do you only shoot with drones?", a: "No. I also shoot photo and video from the ground, so interiors, exteriors and aerials can come from one visit and one person." },
+  { q: "Should I get a Matterport or a Zillow 3D Home tour?", a: "It depends on where the listing needs to show up. Zillow does not currently display Matterport tours, so if Zillow matters most, Zillow 3D Home is the better fit. Matterport works well for your own website, commercial spaces and vacation rentals. Tell me where the listing will live and I'll recommend one." },
   { q: "Can you fly indoors?", a: "Yes. Sub-250g FPV drones are built for indoor fly-throughs of homes, commercial spaces, and venues, and are safe to fly around people." },
   { q: "Can you work alongside my photographer or media team?", a: "Yes. Second-pilot work is a big part of what I do: I show up, match your shot list and style, and hand off footage in the format your editor needs." },
   { q: "How do I get my files?", a: "Edited, color-graded photos and video are delivered through one shared online gallery, ready to post, share, or download." },
@@ -136,7 +140,7 @@ export default function MediaPage() {
           <Eyebrow
             items={[
               { text: "media" },
-              { text: "cinema aerials · fpv · 5.1k imagery" },
+              { text: "drone · fpv · ground camera · 3d tours" },
               { text: "sedona · cottonwood · prescott · phoenix", teal: true },
             ]}
           />
@@ -171,7 +175,7 @@ export default function MediaPage() {
             <div className="sticky-col grid" style={{ top: 120, gap: 22 }}>
               <span className="label c-orange">02 / what i shoot</span>
               <Split style={{ fontSize: "clamp(32px,4.2vw,62px)", lineHeight: 0.96, letterSpacing: "-0.035em", maxWidth: "13ch" }}>
-                Five ways to put a camera in the air
+                In the air and on the ground
               </Split>
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--muted-d1)", maxWidth: "38ch" }}>
                 Every one of these is quoted per project — tell me the location and the date and you&apos;ll have pricing the same day.
@@ -194,17 +198,44 @@ export default function MediaPage() {
               <Service
                 tag="02 / REAL ESTATE"
                 aside="per listing"
-                title="Listings"
+                title="Photo & video"
                 media={
                   <div data-reveal className="svc-media">
                     <ListingSlideshow slides={LISTING_SLIDES} />
                   </div>
                 }
-                body="Residential, commercial or land, I'll help you sell it. Aerial stills and video that show the property, the lot and the setting, cut vertical and wide for wherever the listing lives."
-                chips={["agents", "builders", "land"]}
+                body="Drone and ground camera in one visit. Interiors, exteriors and aerials that show the property, the lot and the setting, with video cut vertical and wide for wherever the listing lives."
+                chips={["homes", "commercial", "land"]}
               />
               <Service
-                tag="03 / EVENTS"
+                tag="03 / 3D TOURS"
+                aside="add-on or standalone"
+                title="Walk it online"
+                media={
+                  <div data-reveal className="svc-media">
+                    <TourGraphic />
+                  </div>
+                }
+                body="A 3D tour buyers and guests can walk through from their phone, room by room. Built in Matterport or Zillow 3D Home, depending on where your listing needs to show up."
+                chips={["matterport", "zillow 3d home", "homes & rentals"]}
+              />
+              <Service
+                tag="04 / VACATION RENTALS"
+                aside="per property"
+                title="Airbnb brand videos"
+                media={
+                  <button data-yt="2xuluLFEzdo" data-yt-title="The Halliday House" type="button" className="thumb-btn" aria-label="Play The Halliday House, a vacation rental video">
+                    <span data-reveal className="frame svc-media">
+                      <ParallaxImage src="/posters/halliday-house.jpg" alt="Aerial view of The Halliday House, a vacation rental in Cornville, Arizona" sizes="(max-width: 760px) 100vw, 640px" />
+                      <span className="play" />
+                    </span>
+                  </button>
+                }
+                body="Guests book the feeling before they book the dates. A short film of the house, the view and the area around it, made for your listing, your own site and social."
+                chips={["airbnb & vrbo", "direct booking sites", "social cuts"]}
+              />
+              <Service
+                tag="05 / EVENTS"
                 aside="half or full day"
                 title="Event Coverage"
                 media={
@@ -216,7 +247,7 @@ export default function MediaPage() {
                 chips={["festivals", "weddings", "rodeo & sport"]}
               />
               <Service
-                tag="04 / BUSINESS"
+                tag="06 / BUSINESS"
                 tagColor="c-teal"
                 aside="project or ongoing"
                 title="Brand lift"
@@ -225,11 +256,11 @@ export default function MediaPage() {
                     <LazyVideo src="/brand-lift.mp4" poster={posterSrc("/brand-lift-clinic.jpg")} label="Brand lift footage for a veterinary clinic" />
                   </div>
                 }
-                body="A content bank for your small business: fully edited, color-graded footage you can pull from any time you need something stunning for social, your website or an ad."
+                body="A content bank for your small business: your work, your people and your place, filmed from the ground and the air. Edited, color-graded and ready any time you need something for social, your website or an ad."
                 chips={["social sets", "website hero", "ad footage"]}
               />
               <Service
-                tag="05 / FOR CREWS"
+                tag="07 / FOR CREWS"
                 tagColor="c-teal"
                 aside="day rate"
                 title="Second pilot"
@@ -242,9 +273,9 @@ export default function MediaPage() {
                 chips={["raw files", "your shot list", "no credit needed"]}
               />
               <article className="svc-cta">
-                <span className="mono" style={{ fontSize: 11, letterSpacing: "0.16em" }}>06 / ANYTHING ELSE</span>
+                <span className="mono" style={{ fontSize: 11, letterSpacing: "0.16em" }}>08 / ANYTHING ELSE</span>
                 <h3 className="display" style={{ fontSize: "clamp(26px,3vw,40px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
-                  Describe it and I&apos;ll tell you if it&apos;s flyable
+                  Describe it and I&apos;ll tell you how I&apos;d shoot it
                 </h3>
                 <a data-magnet href="#contact" className="pill pill-ink" style={{ justifySelf: "start" }}>get a quote ●</a>
               </article>
@@ -285,6 +316,7 @@ export default function MediaPage() {
               total={PORTFOLIO.length}
               filters={[
                 { value: "all", label: "all" },
+                { value: "property", label: "real estate & rentals" },
                 { value: "fpv", label: "fpv / flythrough" },
                 { value: "business", label: "business & events" },
               ]}
@@ -296,7 +328,7 @@ export default function MediaPage() {
                   type="button"
                   className="item"
                   data-item
-                  data-cat={v.cat}
+                  data-cat={v.property ? `${v.cat} property` : v.cat}
                   data-yt={v.id}
                   data-yt-title={v.title}
                   data-yt-vertical={v.vertical ? "1" : undefined}
@@ -324,7 +356,7 @@ export default function MediaPage() {
           quoteline="Ready to take flight?"
           label="06 / start a project"
           heading="Describe the shot"
-          body="A route, a reveal, a property, an event, or a day on set. Tell me what it needs to feel like and I'll tell you how I'd fly it and what it costs."
+          body="A route, a reveal, a property, an event, or a day on set. Tell me what it needs to feel like and I'll tell you how I'd shoot it and what it costs."
         />
       </main>
       <Footer current="media" />
