@@ -73,6 +73,7 @@ html.lenis, html.lenis body { height: auto; }
 .c-orange { color: var(--orange); }
 .c-orange-l { color: var(--orange-l); }
 .c-teal { color: var(--teal); }
+.c-teal-l { color: oklch(0.5 0.09 205); }
 
 /* Split-text words: each word clips its own rise-in. */
 .sw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; }

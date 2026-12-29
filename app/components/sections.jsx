@@ -68,7 +68,7 @@ export function ContactSection({ quoteline, label, heading, body }) {
 }
 
 // FAQ list plus matching FAQPage JSON-LD built from the same items.
-export function Faq({ items }) {
+export function Faq({ items, label = "05 / faq" }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -82,7 +82,7 @@ export function Faq({ items }) {
     <section id="faq" className="paper px" style={{ color: "var(--text-dark)", padding: "0 var(--gutter) 120px" }}>
       <JsonLd data={schema} />
       <div className="wrap grid" style={{ gap: 40 }}>
-        <SecHead label="05 / faq" />
+        <SecHead label={label} />
         <h2 className="display" style={{ fontSize: "clamp(32px,4.2vw,58px)", lineHeight: 0.96, letterSpacing: "-0.035em", maxWidth: "16ch" }}>
           Common questions
         </h2>
