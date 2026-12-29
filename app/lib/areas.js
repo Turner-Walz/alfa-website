@@ -1,3 +1,4 @@
+// Put the video a quote is about first in `videos`: the quote card renders right after it.
 // Town pages at /areas/<slug>. Every entry needs its own footage, jobs and local
 // notes: pages that only swap the town name are what Google treats as doorway pages.
 // draft: true keeps a page viewable by URL but out of search, the hub, the footer
@@ -28,7 +29,11 @@ export const AREAS = [
       ["documentation", "Hillside lots", "Slope, access, drainage and existing trees on record before anything moves."],
       ["documentation", "Maps & 3D models", "One overhead map of the whole site, or a 3D model you can turn around and look at from any side."],
     ],
-    videos: [{ id: "Bsqh29oxDq8", title: "Sedona Aerial Reel", meta: "Sedona, AZ", img: "/posters/montage.jpg" }],
+    videos: [
+      { id: "wDr9PoXZaMI", title: "Luxury Sedona Airbnb", meta: "Inspired Destinations", img: "https://i.ytimg.com/vi/wDr9PoXZaMI/maxresdefault.jpg" },
+      { id: "Bsqh29oxDq8", title: "Sedona Aerial Reel", meta: "Sedona, AZ", img: "/posters/montage.jpg" },
+    ],
+    quote: { q: "He shot and edited content for both my Airbnbs and executed my vision to perfection.", by: "Grace, Inspired Destinations" },
     flyingTitle: "Sedona takes some planning",
     flying: [
       "The airport sits on a mesa in the middle of town, with jets and tour helicopters coming and going. I check every address against it before I promise a shot.",

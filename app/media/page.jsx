@@ -57,6 +57,7 @@ const PORTFOLIO = [
   { id: "N8lq8gS1a20", title: "Commercial Building Flythrough", cat: "fpv", property: true, meta: "Phoenix, AZ • Cinematic FPV", img: "/posters/commercial-building.jpg", date: "2026-05-07T18:00:42-07:00" },
   { id: "bNwrwLim6cA", title: "Choice Roofing", cat: "business", meta: "Cottonwood, AZ • Brand Video", vertical: true, date: "2026-05-07T18:40:16-07:00" },
   { id: "Bi9FKKsMyBI", title: "Verde Valley Fair 2026", cat: "fpv", meta: "Cottonwood, AZ • FPV Flyover", date: "2026-05-07T18:24:19-07:00" },
+  { id: "wDr9PoXZaMI", title: "Luxury Sedona Airbnb", cat: "rental", property: true, meta: "Sedona, AZ • Inspired Destinations", img: "https://i.ytimg.com/vi/wDr9PoXZaMI/maxresdefault.jpg", unlisted: true },
   { id: "2xuluLFEzdo", title: "The Halliday House", cat: "fpv", property: true, meta: "Cornville, AZ • Vacation Rental", img: "/posters/halliday-house.jpg", date: "2026-04-21T09:46:03-07:00" },
   { id: "GIJsdV0fzwY", title: "Cornville Swap Meet", cat: "business", meta: "Cornville, AZ • Event Reel", img: "/posters/swapmeet.jpg", vertical: true, date: "2026-05-07T18:55:36-07:00" },
   { id: "BtMy19MHvlU", title: "Northern Arizona PT Clinic", cat: "business", meta: "Cottonwood, AZ", date: "2026-01-26T10:21:31-08:00" },
@@ -68,7 +69,8 @@ const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 const VIDEO_SCHEMA = {
   "@context": "https://schema.org",
-  "@graph": PORTFOLIO.map((v) => ({
+  // Unlisted videos play here but are left out of the data search engines read.
+  "@graph": PORTFOLIO.filter((v) => !v.unlisted).map((v) => ({
     "@type": "VideoObject",
     name: v.title,
     description: `${v.title} — drone video by ALFA Drone Solutions. ${v.meta.replace(/ • /g, ", ")}.`,

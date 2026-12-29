@@ -120,10 +120,10 @@ export default async function AreaPage({ params }) {
             <div className="wrap grid" style={{ gap: 40 }}>
               <SecHead label={`${num("work")} / filmed in ${area.name}`} />
               <div className="auto-grid" style={{ "--min": "300px", gap: 22, alignItems: "start" }}>
-                {area.videos.map((v) => (
-                  <button key={v.id} type="button" className="item" data-yt={v.id} data-yt-title={v.title} data-yt-vertical={v.vertical ? "1" : undefined}>
-                    <span data-reveal className="frame" style={{ height: area.videos.length === 1 && !area.quote ? "clamp(280px,42vw,560px)" : 300, background: "var(--ink)" }}>
-                      <ParallaxImage src={v.img} alt={v.title} sizes={area.videos.length === 1 && !area.quote ? "100vw" : "(max-width: 760px) 100vw, 620px"} />
+                {area.videos.map((v, i) => (
+                  <button key={v.id} type="button" className="item" style={{ order: i > 0 && area.videos.length < 3 ? 2 : 0 }} data-yt={v.id} data-yt-title={v.title} data-yt-vertical={v.vertical ? "1" : undefined}>
+                    <span data-reveal className="frame" style={{ height: 300, background: "var(--ink)" }}>
+                      <ParallaxImage src={v.img} alt={v.title} sizes="(max-width: 760px) 100vw, 620px" />
                       <span className="shade" />
                       <span className="play" />
                       {v.vertical && <span className="badge">vertical</span>}
@@ -133,7 +133,7 @@ export default async function AreaPage({ params }) {
                   </button>
                 ))}
                 {area.quote && (
-                  <figure className="review" style={area.videos.length > 2 ? { gridColumn: "1 / -1" } : { minHeight: 300 }}>
+                  <figure className="review" style={area.videos.length > 2 ? { gridColumn: "1 / -1" } : { minHeight: 300, order: 1 }}>
                     <div className="grid" style={{ gap: 14 }}>
                       <span className="c-orange" style={{ letterSpacing: "0.12em", fontSize: 15 }} aria-label="5 out of 5 stars">★★★★★</span>
                       <blockquote style={{ margin: 0, fontSize: 19, lineHeight: 1.45, letterSpacing: "-0.01em", textWrap: "pretty" }}>&ldquo;{area.quote.q}&rdquo;</blockquote>
